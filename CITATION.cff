@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software or benchmark, please cite the accompanying paper."
+title: "Adaptive SCF: trajectory-based solver control for PySCF"
+type: software
+authors:
+  - family-names: Tyagi
+    given-names: Mani
+version: 0.1.0
+date-released: 2026-07-04
+license: BSD-3-Clause
+preferred-citation:
+  type: article
+  title: "From Numerical Convergence to Electronic-State Reliability: Physics-Informed Adaptive Control of Kohn--Sham SCF Calculations"
+  authors:
+    - family-names: Tyagi
+      given-names: Mani
+  year: 2026
+  notes: "Preprint DOI and journal details pending."

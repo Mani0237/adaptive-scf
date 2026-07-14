@@ -1,0 +1,270 @@
+{
+  "schema_version": 1,
+  "records": 15,
+  "parents": 5,
+  "default_converged": 8,
+  "default_failed": 7,
+  "adaptive_converged": 15,
+  "early_newton": 8,
+  "confusion": {
+    "true_failure_predicted_failure": 7,
+    "true_failure_predicted_continue": 0,
+    "true_easy_predicted_failure": 1,
+    "true_easy_predicted_continue": 7
+  },
+  "failure_recall": 1.0,
+  "easy_case_specificity": 0.875,
+  "failure_precision": 0.875,
+  "balanced_accuracy": 0.9375,
+  "incorrect_predictions": [
+    {
+      "molecule_id": "scfbench_ood_hard_00148_r1p50",
+      "family": "scfbench_ood_hard_parent_00148",
+      "atom_count": 30,
+      "stretch_factor": 1.5,
+      "default_failed": false,
+      "predicted_failure": true,
+      "controller_decision": "newton",
+      "newton_probability": 0.773108205007729,
+      "adaptive_converged": true,
+      "default_wall_seconds": 89.64675554199994,
+      "adaptive_wall_seconds": 221.25231462500005
+    }
+  ],
+  "records_detail": [
+    {
+      "molecule_id": "scfbench_ood_hard_00000_r1p50",
+      "family": "scfbench_ood_hard_parent_00000",
+      "atom_count": 26,
+      "stretch_factor": 1.5,
+      "default_failed": false,
+      "predicted_failure": false,
+      "controller_decision": "default",
+      "newton_probability": 0.21285027662204148,
+      "adaptive_converged": true,
+      "default_wall_seconds": 38.690545625000006,
+      "adaptive_wall_seconds": 38.639840292
+    },
+    {
+      "molecule_id": "scfbench_ood_hard_00000_r2p00",
+      "family": "scfbench_ood_hard_parent_00000",
+      "atom_count": 26,
+      "stretch_factor": 2.0,
+      "default_failed": false,
+      "predicted_failure": false,
+      "controller_decision": "default",
+      "newton_probability": 0.5390053041705917,
+      "adaptive_converged": true,
+      "default_wall_seconds": 53.6005165,
+      "adaptive_wall_seconds": 53.654957208000006
+    },
+    {
+      "molecule_id": "scfbench_ood_hard_00000_r2p50",
+      "family": "scfbench_ood_hard_parent_00000",
+      "atom_count": 26,
+      "stretch_factor": 2.5,
+      "default_failed": true,
+      "predicted_failure": true,
+      "controller_decision": "newton",
+      "newton_probability": 0.7818290395027351,
+      "adaptive_converged": true,
+      "default_wall_seconds": 103.0718005,
+      "adaptive_wall_seconds": 266.135418375
+    },
+    {
+      "molecule_id": "scfbench_ood_hard_00043_r1p50",
+      "family": "scfbench_ood_hard_parent_00043",
+      "atom_count": 27,
+      "stretch_factor": 1.5,
+      "default_failed": false,
+      "predicted_failure": false,
+      "controller_decision": "default",
+      "newton_probability": 0.18946816584718534,
+      "adaptive_converged": true,
+      "default_wall_seconds": 60.630216708,
+      "adaptive_wall_seconds": 60.611159375
+    },
+    {
+      "molecule_id": "scfbench_ood_hard_00043_r2p00",
+      "family": "scfbench_ood_hard_parent_00043",
+      "atom_count": 27,
+      "stretch_factor": 2.0,
+      "default_failed": true,
+      "predicted_failure": true,
+      "controller_decision": "newton",
+      "newton_probability": 0.866591280406962,
+      "adaptive_converged": true,
+      "default_wall_seconds": 153.78620337499999,
+      "adaptive_wall_seconds": 218.92315320799997
+    },
+    {
+      "molecule_id": "scfbench_ood_hard_00043_r2p50",
+      "family": "scfbench_ood_hard_parent_00043",
+      "atom_count": 27,
+      "stretch_factor": 2.5,
+      "default_failed": true,
+      "predicted_failure": true,
+      "controller_decision": "newton",
+      "newton_probability": 0.8576916487904545,
+      "adaptive_converged": true,
+      "default_wall_seconds": 160.1568815,
+      "adaptive_wall_seconds": 562.8160131249999
+    },
+    {
+      "molecule_id": "scfbench_ood_hard_00064_r1p50",
+      "family": "scfbench_ood_hard_parent_00064",
+      "atom_count": 28,
+      "stretch_factor": 1.5,
+      "default_failed": false,
+      "predicted_failure": false,
+      "controller_decision": "default",
+      "newton_probability": 0.005189553329777357,
+      "adaptive_converged": true,
+      "default_wall_seconds": 53.601553000000024,
+      "adaptive_wall_seconds": 54.22117954199996
+    },
+    {
+      "molecule_id": "scfbench_ood_hard_00064_r2p00",
+      "family": "scfbench_ood_hard_parent_00064",
+      "atom_count": 28,
+      "stretch_factor": 2.0,
+      "default_failed": false,
+      "predicted_failure": false,
+      "controller_decision": "default",
+      "newton_probability": 0.5233075412168517,
+      "adaptive_converged": true,
+      "default_wall_seconds": 63.792144750000034,
+      "adaptive_wall_seconds": 64.22600779100003
+    },
+    {
+      "molecule_id": "scfbench_ood_hard_00064_r2p50",
+      "family": "scfbench_ood_hard_parent_00064",
+      "atom_count": 28,
+      "stretch_factor": 2.5,
+      "default_failed": true,
+      "predicted_failure": true,
+      "controller_decision": "newton",
+      "newton_probability": 0.8026876727666508,
+      "adaptive_converged": true,
+      "default_wall_seconds": 99.04561441700002,
+      "adaptive_wall_seconds": 406.2194433750001
+    },
+    {
+      "molecule_id": "scfbench_ood_hard_00094_r1p50",
+      "family": "scfbench_ood_hard_parent_00094",
+      "atom_count": 29,
+      "stretch_factor": 1.5,
+      "default_failed": false,
+      "predicted_failure": false,
+      "controller_decision": "default",
+      "newton_probability": 0.054460169604069956,
+      "adaptive_converged": true,
+      "default_wall_seconds": 85.28635012500001,
+      "adaptive_wall_seconds": 85.54472429199996
+    },
+    {
+      "molecule_id": "scfbench_ood_hard_00094_r2p00",
+      "family": "scfbench_ood_hard_parent_00094",
+      "atom_count": 29,
+      "stretch_factor": 2.0,
+      "default_failed": false,
+      "predicted_failure": false,
+      "controller_decision": "default",
+      "newton_probability": 0.5682964398913256,
+      "adaptive_converged": true,
+      "default_wall_seconds": 94.93976129199996,
+      "adaptive_wall_seconds": 95.55880033299991
+    },
+    {
+      "molecule_id": "scfbench_ood_hard_00094_r2p50",
+      "family": "scfbench_ood_hard_parent_00094",
+      "atom_count": 29,
+      "stretch_factor": 2.5,
+      "default_failed": true,
+      "predicted_failure": true,
+      "controller_decision": "newton",
+      "newton_probability": 0.8833738953552138,
+      "adaptive_converged": true,
+      "default_wall_seconds": 191.025250583,
+      "adaptive_wall_seconds": 255.58114016600007
+    },
+    {
+      "molecule_id": "scfbench_ood_hard_00148_r1p50",
+      "family": "scfbench_ood_hard_parent_00148",
+      "atom_count": 30,
+      "stretch_factor": 1.5,
+      "default_failed": false,
+      "predicted_failure": true,
+      "controller_decision": "newton",
+      "newton_probability": 0.773108205007729,
+      "adaptive_converged": true,
+      "default_wall_seconds": 89.64675554199994,
+      "adaptive_wall_seconds": 221.25231462500005
+    },
+    {
+      "molecule_id": "scfbench_ood_hard_00148_r2p00",
+      "family": "scfbench_ood_hard_parent_00148",
+      "atom_count": 30,
+      "stretch_factor": 2.0,
+      "default_failed": true,
+      "predicted_failure": true,
+      "controller_decision": "newton",
+      "newton_probability": 0.8748271265092759,
+      "adaptive_converged": true,
+      "default_wall_seconds": 242.53547687500009,
+      "adaptive_wall_seconds": 424.213129666
+    },
+    {
+      "molecule_id": "scfbench_ood_hard_00148_r2p50",
+      "family": "scfbench_ood_hard_parent_00148",
+      "atom_count": 30,
+      "stretch_factor": 2.5,
+      "default_failed": true,
+      "predicted_failure": true,
+      "controller_decision": "newton",
+      "newton_probability": 0.9343035376284198,
+      "adaptive_converged": true,
+      "default_wall_seconds": 234.75301937500012,
+      "adaptive_wall_seconds": 1085.6560824580001
+    }
+  ],
+  "parent_summary": {
+    "scfbench_ood_hard_parent_00000": {
+      "geometries": 3,
+      "default_failures": 1,
+      "failures_caught_early": 1,
+      "unnecessary_interventions": 0
+    },
+    "scfbench_ood_hard_parent_00043": {
+      "geometries": 3,
+      "default_failures": 2,
+      "failures_caught_early": 2,
+      "unnecessary_interventions": 0
+    },
+    "scfbench_ood_hard_parent_00064": {
+      "geometries": 3,
+      "default_failures": 1,
+      "failures_caught_early": 1,
+      "unnecessary_interventions": 0
+    },
+    "scfbench_ood_hard_parent_00094": {
+      "geometries": 3,
+      "default_failures": 1,
+      "failures_caught_early": 1,
+      "unnecessary_interventions": 0
+    },
+    "scfbench_ood_hard_parent_00148": {
+      "geometries": 3,
+      "default_failures": 2,
+      "failures_caught_early": 2,
+      "unnecessary_interventions": 1
+    }
+  },
+  "resource_accounting": {
+    "default_wall_hours": 0.47904502504638896,
+    "adaptive_wall_hours": 1.0814592677308335,
+    "default_cpu_hours": 1.9161801001855558,
+    "adaptive_cpu_hours": 4.325837070923334,
+    "threads_per_calculation": 4
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "records": 3300,
+  "base_geometries": 330,
+  "families": 26,
+  "functionals": [
+    "b3lyp",
+    "lda",
+    "pbe",
+    "pbe0",
+    "r2scan"
+  ],
+  "basis_sets": [
+    "def2-svp",
+    "def2-tzvp"
+  ],
+  "charges": [
+    -1,
+    0,
+    1
+  ],
+  "spins": [
+    0,
+    1,
+    2,
+    4
+  ],
+  "distortion_types": [
+    "bond_breaking",
+    "charge_transfer_separation",
+    "ethylene_twist",
+    "open_shell_bending",
+    "open_shell_delocalization",
+    "proton_transfer",
+    "torsion"
+  ],
+  "electronic_conditions_per_geometry": {
+    "10": 330
+  },
+  "duplicate_molecule_ids": [],
+  "invalid_electronic_states": [],
+  "valid": true,
+  "family_split_validation": {
+    "split_unit": "family",
+    "families": 26,
+    "counts": {
+      "train": 9,
+      "calibration": 3,
+      "test": 14
+    },
+    "duplicate_families": [],
+    "missing_families": [],
+    "unknown_families": [],
+    "valid": true
+  }
+}

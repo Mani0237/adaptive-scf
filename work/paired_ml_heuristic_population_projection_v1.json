@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "right_method": "heuristic",
+  "population_geometries": 100,
+  "population_parents": 20,
+  "discordant_geometries": 9,
+  "mean_adaptive_minus_comparator_seconds": -0.8620624721289974,
+  "parent_clustered_ci95_seconds": [
+    -1.83236353890137,
+    -0.08756859308699808
+  ],
+  "probability_adaptive_is_faster": 0.9882,
+  "parent_mean_differences_seconds": {
+    "scfbench_main_parent_09506": 0.0,
+    "scfbench_main_parent_14216": -4.653306875039984,
+    "scfbench_main_parent_34899": -1.1290336042000089,
+    "scfbench_main_parent_19424": -1.7611893350199956,
+    "scfbench_main_parent_43529": 0.0,
+    "scfbench_main_parent_27181": 0.0,
+    "scfbench_main_parent_28522": -6.794209536639961,
+    "scfbench_main_parent_20142": 0.0,
+    "scfbench_main_parent_14878": 1.456663782480016,
+    "scfbench_main_parent_14400": 0.0,
+    "scfbench_main_parent_11029": 0.0,
+    "scfbench_main_parent_32015": 0.0,
+    "scfbench_main_parent_34107": 0.0,
+    "scfbench_main_parent_38081": 0.0,
+    "scfbench_main_parent_14010": 0.0,
+    "scfbench_main_parent_23596": -4.360173874160013,
+    "scfbench_main_parent_20995": 0.0,
+    "scfbench_main_parent_29751": 0.0,
+    "scfbench_main_parent_41605": 0.0,
+    "scfbench_main_parent_07720": 0.0
+  },
+  "discordant_molecule_mean_differences_seconds": {
+    "scfbench_main_34899_r2p50": -5.645168021000044,
+    "scfbench_main_19424_r3p00": -8.805946675099978,
+    "scfbench_main_14878_r2p00": 7.2833189124000794,
+    "scfbench_main_28522_r2p00": -17.78345909999988,
+    "scfbench_main_23596_r3p00": -21.800869370800065,
+    "scfbench_main_14216_r2p00": -10.524681337699928,
+    "scfbench_main_14216_r2p50": -4.536112754100065,
+    "scfbench_main_28522_r3p00": -16.187588583199926,
+    "scfbench_main_14216_r3p00": -8.205740283399928
+  }
+}

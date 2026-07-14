@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "records": 10,
+  "complete_pairs": 5,
+  "incomplete_pairs": 0,
+  "parents": 3,
+  "left_method": "adaptive",
+  "right_method": "density_reuse",
+  "adaptive_converged": 5,
+  "density_reuse_converged": 5,
+  "mean_adaptive_minus_density_reuse_seconds": -15.247104975000003,
+  "median_adaptive_minus_density_reuse_seconds": -14.87590358200002,
+  "mean_adaptive_over_density_reuse_ratio": 0.583569721030549,
+  "parent_clustered_ci95_seconds": [
+    -15.623269708499997,
+    -14.87590358200002
+  ],
+  "probability_adaptive_is_faster": 1.0,
+  "order_effect": {
+    "adaptive_first": {
+      "pairs": 1,
+      "mean_difference_seconds": -8.672288876000003
+    },
+    "density_reuse_first": {
+      "pairs": 4,
+      "mean_difference_seconds": -16.890808999750003
+    }
+  },
+  "parent_mean_differences_seconds": {
+    "scfbench_main_parent_09506": -15.056540938000001,
+    "scfbench_main_parent_14216": -15.623269708499997,
+    "scfbench_main_parent_19424": -14.87590358200002
+  }
+}

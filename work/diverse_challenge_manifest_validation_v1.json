@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "records": 808,
+  "base_geometries": 101,
+  "families": 17,
+  "functionals": [
+    "b3lyp",
+    "pbe",
+    "pbe0",
+    "r2scan"
+  ],
+  "basis_sets": [
+    "def2-svp",
+    "def2-tzvp"
+  ],
+  "charges": [
+    -1,
+    0,
+    1
+  ],
+  "spins": [
+    0,
+    1,
+    2,
+    4
+  ],
+  "distortion_types": [
+    "bond_stretch",
+    "charge_transfer_separation",
+    "proton_transfer",
+    "torsion",
+    "transition_metal_bond_stretch"
+  ],
+  "electronic_conditions_per_geometry": {
+    "8": 101
+  },
+  "duplicate_molecule_ids": [],
+  "invalid_electronic_states": [],
+  "valid": true
+}

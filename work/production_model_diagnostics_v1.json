@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "validation": "frozen held-out test parents; post hoc diagnostics",
+  "test_samples": 100,
+  "probability_threshold": 0.68,
+  "balanced_accuracy": 0.8685064935064934,
+  "brier_score": 0.06427752226627508,
+  "log_loss": 0.21745401729008043,
+  "roc_auc": 0.9740259740259741,
+  "expected_calibration_error": 0.0783432337191473,
+  "calibration_bins": [
+    {
+      "lower": 0.0,
+      "upper": 0.1,
+      "count": 39,
+      "mean_predicted_probability": 0.013056369920638152,
+      "observed_newton_fraction": 0.0
+    },
+    {
+      "lower": 0.1,
+      "upper": 0.2,
+      "count": 5,
+      "mean_predicted_probability": 0.14208398241259984,
+      "observed_newton_fraction": 0.0
+    },
+    {
+      "lower": 0.2,
+      "upper": 0.30000000000000004,
+      "count": 2,
+      "mean_predicted_probability": 0.2626488524115288,
+      "observed_newton_fraction": 0.0
+    },
+    {
+      "lower": 0.30000000000000004,
+      "upper": 0.4,
+      "count": 5,
+      "mean_predicted_probability": 0.3754701731231499,
+      "observed_newton_fraction": 0.2
+    },
+    {
+      "lower": 0.4,
+      "upper": 0.5,
+      "count": 6,
+      "mean_predicted_probability": 0.45674600506146806,
+      "observed_newton_fraction": 0.8333333333333334
+    },
+    {
+      "lower": 0.5,
+      "upper": 0.6000000000000001,
+      "count": 5,
+      "mean_predicted_probability": 0.5678342773618328,
+      "observed_newton_fraction": 0.6
+    },
+    {
+      "lower": 0.6000000000000001,
+      "upper": 0.7000000000000001,
+      "count": 2,
+      "mean_predicted_probability": 0.655592347014526,
+      "observed_newton_fraction": 0.5
+    },
+    {
+      "lower": 0.7000000000000001,
+      "upper": 0.8,
+      "count": 5,
+      "mean_predicted_probability": 0.7786992793412824,
+      "observed_newton_fraction": 0.8
+    },
+    {
+      "lower": 0.8,
+      "upper": 0.9,
+      "count": 18,
+      "mean_predicted_probability": 0.8591581806262546,
+      "observed_newton_fraction": 0.9444444444444444
+    },
+    {
+      "lower": 0.9,
+      "upper": 1.0,
+      "count": 13,
+      "mean_predicted_probability": 0.9354720897203115,
+      "observed_newton_fraction": 1.0
+    }
+  ],
+  "permutation_importance": [
+    {
+      "feature": "minimum_gap",
+      "mean_balanced_accuracy_decrease": 0.012532467532467511,
+      "std": 0.014954603255946176
+    },
+    {
+      "feature": "last_gap",
+      "mean_balanced_accuracy_decrease": 0.007857142857142861,
+      "std": 0.022656103782948057
+    },
+    {
+      "feature": "gradient_log_reduction",
+      "mean_balanced_accuracy_decrease": 0.0012662337662337464,
+      "std": 0.016256607307811727
+    },
+    {
+      "feature": "last_abs_delta_energy_log10",
+      "mean_balanced_accuracy_decrease": 0.001233766233766227,
+      "std": 0.008454410795504299
+    },
+    {
+      "feature": "charge",
+      "mean_balanced_accuracy_decrease": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "heteronuclear",
+      "mean_balanced_accuracy_decrease": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "prefix_length",
+      "mean_balanced_accuracy_decrease": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "spin",
+      "mean_balanced_accuracy_decrease": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "min_abs_delta_energy_log10",
+      "mean_balanced_accuracy_decrease": -0.0033441558441558604,
+      "std": 0.011974138659074799
+    },
+    {
+      "feature": "delta_energy_sign_changes",
+      "mean_balanced_accuracy_decrease": -0.004090909090909087,
+      "std": 0.00545454545454545
+    },
+    {
+      "feature": "max_atomic_number",
+      "mean_balanced_accuracy_decrease": -0.004090909090909087,
+      "std": 0.00545454545454545
+    },
+    {
+      "feature": "gap_change",
+      "mean_balanced_accuracy_decrease": -0.004545454545454568,
+      "std": 0.012697669653913106
+    },
+    {
+      "feature": "atom_count",
+      "mean_balanced_accuracy_decrease": -0.00545454545454545,
+      "std": 0.005677270907634903
+    },
+    {
+      "feature": "nuclear_charge",
+      "mean_balanced_accuracy_decrease": -0.00662337662337662,
+      "std": 0.006146061875117912
+    },
+    {
+      "feature": "electron_count",
+      "mean_balanced_accuracy_decrease": -0.008149350649350634,
+      "std": 0.005089641705480561
+    },
+    {
+      "feature": "energy_span",
+      "mean_balanced_accuracy_decrease": -0.012499999999999995,
+      "std": 0.007109574168979922
+    },
+    {
+      "feature": "density_change_log_reduction",
+      "mean_balanced_accuracy_decrease": -0.013279220779220781,
+      "std": 0.016308076674366005
+    },
+    {
+      "feature": "last_density_change_log10",
+      "mean_balanced_accuracy_decrease": -0.014090909090909097,
+      "std": 0.01683133918464375
+    },
+    {
+      "feature": "last_gradient_log10",
+      "mean_balanced_accuracy_decrease": -0.02292207792207791,
+      "std": 0.010687885617424932
+    }
+  ],
+  "incorrect_predictions": [
+    {
+      "molecule_id": "scfbench_main_09506_r2p00",
+      "family": "scfbench_main_parent_09506",
+      "newton_needed": 1,
+      "predicted_newton": 0,
+      "newton_probability": 0.4976469753471217,
+      "error_type": "false_negative"
+    },
+    {
+      "molecule_id": "scfbench_main_11029_r2p50",
+      "family": "scfbench_main_parent_11029",
+      "newton_needed": 1,
+      "predicted_newton": 0,
+      "newton_probability": 0.5664133469754979,
+      "error_type": "false_negative"
+    },
+    {
+      "molecule_id": "scfbench_main_11029_r3p00",
+      "family": "scfbench_main_parent_11029",
+      "newton_needed": 1,
+      "predicted_newton": 0,
+      "newton_probability": 0.46086158841971686,
+      "error_type": "false_negative"
+    },
+    {
+      "molecule_id": "scfbench_main_14010_r2p00",
+      "family": "scfbench_main_parent_14010",
+      "newton_needed": 0,
+      "predicted_newton": 1,
+      "newton_probability": 0.7688203486055974,
+      "error_type": "false_positive"
+    },
+    {
+      "molecule_id": "scfbench_main_14878_r2p00",
+      "family": "scfbench_main_parent_14878",
+      "newton_needed": 1,
+      "predicted_newton": 0,
+      "newton_probability": 0.48877859497692094,
+      "error_type": "false_negative"
+    },
+    {
+      "molecule_id": "scfbench_main_14878_r2p50",
+      "family": "scfbench_main_parent_14878",
+      "newton_needed": 0,
+      "predicted_newton": 1,
+      "newton_probability": 0.8704436398962132,
+      "error_type": "false_positive"
+    },
+    {
+      "molecule_id": "scfbench_main_19424_r2p00",
+      "family": "scfbench_main_parent_19424",
+      "newton_needed": 1,
+      "predicted_newton": 0,
+      "newton_probability": 0.6755990762965779,
+      "error_type": "false_negative"
+    },
+    {
+      "molecule_id": "scfbench_main_20995_r2p50",
+      "family": "scfbench_main_parent_20995",
+      "newton_needed": 1,
+      "predicted_newton": 0,
+      "newton_probability": 0.4030972688640857,
+      "error_type": "false_negative"
+    },
+    {
+      "molecule_id": "scfbench_main_29751_r3p00",
+      "family": "scfbench_main_parent_29751",
+      "newton_needed": 1,
+      "predicted_newton": 0,
+      "newton_probability": 0.5972807744195264,
+      "error_type": "false_negative"
+    },
+    {
+      "molecule_id": "scfbench_main_34899_r3p00",
+      "family": "scfbench_main_parent_34899",
+      "newton_needed": 1,
+      "predicted_newton": 0,
+      "newton_probability": 0.3927171505658789,
+      "error_type": "false_negative"
+    },
+    {
+      "molecule_id": "scfbench_main_41605_r3p00",
+      "family": "scfbench_main_parent_41605",
+      "newton_needed": 1,
+      "predicted_newton": 0,
+      "newton_probability": 0.5541833398667965,
+      "error_type": "false_negative"
+    },
+    {
+      "molecule_id": "scfbench_main_43529_r2p00",
+      "family": "scfbench_main_parent_43529",
+      "newton_needed": 1,
+      "predicted_newton": 0,
+      "newton_probability": 0.4800509702228278,
+      "error_type": "false_negative"
+    }
+  ],
+  "false_negatives": 10,
+  "false_positives": 2
+}

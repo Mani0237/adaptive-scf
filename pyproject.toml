@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "adaptive-scf"
+version = "0.1.0"
+description = "Data collection and adaptive control for robust PySCF DFT calculations"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+  "numpy>=1.23",
+]
+
+[project.optional-dependencies]
+quantum = ["pyscf>=2.8"]
+ml = ["scikit-learn>=1.3", "pandas>=2.0", "joblib>=1.3"]
+data = ["lmdb>=1.4"]
+dev = ["pytest>=7", "ruff>=0.4"]
+figures = ["matplotlib==3.9.4"]
+all = [
+  "pyscf>=2.8",
+  "scikit-learn>=1.3",
+  "pandas>=2.0",
+  "joblib>=1.3",
+  "lmdb>=1.4",
+  "pytest>=7",
+  "ruff>=0.4",
+  "matplotlib==3.9.4",
+]
+
+[project.scripts]
+adaptive-scf = "adaptive_scf.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88

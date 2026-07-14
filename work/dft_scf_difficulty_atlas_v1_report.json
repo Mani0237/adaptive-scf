@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "manifest_records": 3300,
+  "base_geometries": 330,
+  "functionals": [
+    "b3lyp",
+    "lda",
+    "pbe",
+    "pbe0",
+    "r2scan"
+  ],
+  "basis_sets": [
+    "def2-svp",
+    "def2-tzvp"
+  ],
+  "spin_states": [
+    0,
+    1,
+    2,
+    4
+  ],
+  "charges": [
+    -1,
+    0,
+    1
+  ],
+  "distortion_types": [
+    "bond_breaking",
+    "charge_transfer_separation",
+    "ethylene_twist",
+    "open_shell_bending",
+    "open_shell_delocalization",
+    "proton_transfer",
+    "torsion"
+  ],
+  "transfer_domains": {
+    "bond_breaking": 720,
+    "charge_transfer_separation": 390,
+    "ethylene_twist": 130,
+    "larger_molecule": 130,
+    "open_shell": 960,
+    "proton_transfer": 580,
+    "torsion": 390
+  },
+  "policies": [
+    "default",
+    "damped",
+    "level_shift",
+    "adiis",
+    "ediis",
+    "newton",
+    "cascade_default_ediis_adiis_newton",
+    "physics_rule",
+    "adaptive"
+  ],
+  "planned_scf_calculations": 29700,
+  "scientific_question": "Can early DFT-SCF trajectories predict solver difficulty across functional, basis, spin, size, and chemical-distortion transfer?"
+}

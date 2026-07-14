@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "split_unit": "chemical_family",
+  "splits": {
+    "train": [
+      "co",
+      "ethane_torsion",
+      "ethylene_twist",
+      "f2",
+      "h2",
+      "h2o2_torsion",
+      "hf",
+      "lif",
+      "n2"
+    ],
+    "calibration": [
+      "fhf_anion_proton_transfer",
+      "h2o_cl2_charge_transfer",
+      "nh3_f2_charge_transfer"
+    ],
+    "test": [
+      "allyl_radical",
+      "amine_dicyanoethylene_charge_transfer",
+      "ammonium_ammonia_transfer",
+      "biphenyl_torsion",
+      "butane_torsion",
+      "cn_doublet",
+      "cuo_doublet",
+      "feo_quintet",
+      "glycine_intramolecular_proton_transfer",
+      "no2_doublet_bend",
+      "no_doublet",
+      "o2_triplet",
+      "oh_doublet",
+      "zundel_proton_transfer"
+    ]
+  },
+  "primary_split": {
+    "train": [
+      "co",
+      "ethane_torsion",
+      "ethylene_twist",
+      "f2",
+      "h2",
+      "h2o2_torsion",
+      "hf",
+      "lif",
+      "n2"
+    ],
+    "calibration": [
+      "fhf_anion_proton_transfer",
+      "h2o_cl2_charge_transfer",
+      "nh3_f2_charge_transfer"
+    ],
+    "test": [
+      "allyl_radical",
+      "amine_dicyanoethylene_charge_transfer",
+      "ammonium_ammonia_transfer",
+      "biphenyl_torsion",
+      "butane_torsion",
+      "cn_doublet",
+      "cuo_doublet",
+      "feo_quintet",
+      "glycine_intramolecular_proton_transfer",
+      "no2_doublet_bend",
+      "no_doublet",
+      "o2_triplet",
+      "oh_doublet",
+      "zundel_proton_transfer"
+    ]
+  },
+  "transfer_tests": {
+    "small_to_large_or_open_shell": {
+      "train": [
+        "co",
+        "ethane_torsion",
+        "ethylene_twist",
+        "f2",
+        "fhf_anion_proton_transfer",
+        "h2",
+        "h2o2_torsion",
+        "h2o_cl2_charge_transfer",
+        "hf",
+        "lif",
+        "n2",
+        "nh3_f2_charge_transfer",
+        "zundel_proton_transfer"
+      ],
+      "test": [
+        "o2_triplet",
+        "no_doublet",
+        "cn_doublet",
+        "oh_doublet",
+        "feo_quintet",
+        "cuo_doublet",
+        "butane_torsion",
+        "ammonium_ammonia_transfer",
+        "amine_dicyanoethylene_charge_transfer",
+        "no2_doublet_bend",
+        "allyl_radical",
+        "biphenyl_torsion",
+        "glycine_intramolecular_proton_transfer"
+      ]
+    },
+    "bond_torsion_to_proton_charge_transfer": {
+      "train": [
+        "h2",
+        "n2",
+        "o2_triplet",
+        "f2",
+        "co",
+        "no_doublet",
+        "cn_doublet",
+        "oh_doublet",
+        "hf",
+        "lif",
+        "feo_quintet",
+        "cuo_doublet",
+        "ethane_torsion",
+        "h2o2_torsion",
+        "ethylene_twist",
+        "butane_torsion",
+        "biphenyl_torsion"
+      ],
+      "test": [
+        "zundel_proton_transfer",
+        "fhf_anion_proton_transfer",
+        "ammonium_ammonia_transfer",
+        "nh3_f2_charge_transfer",
+        "h2o_cl2_charge_transfer",
+        "amine_dicyanoethylene_charge_transfer",
+        "glycine_intramolecular_proton_transfer"
+      ]
+    },
+    "closed_shell_to_open_shell": {
+      "train": [
+        "h2",
+        "n2",
+        "f2",
+        "co",
+        "hf",
+        "lif",
+        "ethane_torsion",
+        "h2o2_torsion",
+        "ethylene_twist",
+        "butane_torsion",
+        "zundel_proton_transfer",
+        "fhf_anion_proton_transfer",
+        "ammonium_ammonia_transfer",
+        "nh3_f2_charge_transfer",
+        "h2o_cl2_charge_transfer",
+        "amine_dicyanoethylene_charge_transfer",
+        "biphenyl_torsion",
+        "glycine_intramolecular_proton_transfer"
+      ],
+      "test": [
+        "o2_triplet",
+        "no_doublet",
+        "cn_doublet",
+        "oh_doublet",
+        "feo_quintet",
+        "cuo_doublet",
+        "no2_doublet_bend",
+        "allyl_radical"
+      ]
+    }
+  },
+  "functional_transfer_tests": {
+    "semilocal_to_hybrid": {
+      "train_functionals": [
+        "lda",
+        "pbe",
+        "r2scan"
+      ],
+      "test_functionals": [
+        "b3lyp",
+        "pbe0"
+      ]
+    },
+    "gga_to_meta_gga": {
+      "train_functionals": [
+        "pbe"
+      ],
+      "test_functionals": [
+        "r2scan"
+      ]
+    }
+  },
+  "basis_transfer_tests": {
+    "def2_svp_to_def2_tzvp": {
+      "train_basis_sets": [
+        "def2-svp"
+      ],
+      "test_basis_sets": [
+        "def2-tzvp"
+      ]
+    }
+  },
+  "note": "Family splits prevent near-duplicate geometries from appearing in both training and testing. Functional and basis splits are crossed with the same family-safe IDs during post-processing."
+}

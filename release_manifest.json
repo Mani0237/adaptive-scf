@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "algorithm": "sha256",
+  "files": [
+    {
+      "path": "models/production_controller_v1.joblib",
+      "bytes": 1744958,
+      "sha256": "e24554200f949bbe1bd65cab7d655834de7b0444126886688cb74b0236eb0e51"
+    },
+    {
+      "path": "models/density_change_heuristic_v1.joblib",
+      "bytes": 327,
+      "sha256": "051eaba2fb1b090027adb6b17dfd084126c890c71451063b944caee7e912c1ec"
+    },
+    {
+      "path": "data/production_parent_splits_v1.json",
+      "bytes": 4799,
+      "sha256": "82b2fea5b14f83f57f74085e25edc0f6ee3883a386976af6f96a032af5e15273"
+    },
+    {
+      "path": "data/production_frozen_test_v1.jsonl",
+      "bytes": 109258,
+      "sha256": "202d038c67389c03a3c752731130cddbed0ca4f0f77851e6d4eeb05f47e69485"
+    },
+    {
+      "path": "data/diverse_challenge_matrix_v1.jsonl",
+      "bytes": 501368,
+      "sha256": "34dacd0890760e561c8aa36226909d24240124f1c1201cc49ac4e44fa4024b2d"
+    },
+    {
+      "path": "data/mechanistic_scf_stability_atlas_v1.jsonl",
+      "bytes": 175074,
+      "sha256": "3548a6e8b5bedbf0e62eb8b08067f2eb229cd6715c4d874f79d3b3cf30d7770b"
+    },
+    {
+      "path": "data/publication_benchmark_matrix_v2.jsonl",
+      "bytes": 676442,
+      "sha256": "cea2625de4a3cbc1eca83807d0650c6502c184795cbd8ae5b0a77d2860fb6e4b"
+    },
+    {
+      "path": "data/publication_family_splits_v2.json",
+      "bytes": 1119,
+      "sha256": "6eb9b5fdc89c0ca6efa99c5937bd362219e34fadb8aa954fb9bfc9987cb14ff7"
+    },
+    {
+      "path": "data/dft_scf_difficulty_atlas_v1.jsonl",
+      "bytes": 2689940,
+      "sha256": "53e472f3301d11cb4b29fca20f12d7091e21d3e8d98ae0036db6c874954ed476"
+    },
+    {
+      "path": "data/dft_scf_difficulty_transfer_splits_v1.json",
+      "bytes": 4529,
+      "sha256": "2276fa70958b6b84f109b25944fe6f6f15834619525276fc2172be96d7d73b12"
+    },
+    {
+      "path": "data/dft_grid_sensitivity_audit_v1.jsonl",
+      "bytes": 232800,
+      "sha256": "80a2453071e591963bd58201232e1fc706d314f2684227eeb3912d7c5f4c2a6d"
+    },
+    {
+      "path": "work/dft_scf_difficulty_atlas_v1_report.json",
+      "bytes": 1111,
+      "sha256": "b997838193b9d5575965506f743100efa6f7639853da3c0f6100e20bbd88f8c4"
+    },
+    {
+      "path": "work/dft_scf_difficulty_atlas_validation_v1.json",
+      "bytes": 930,
+      "sha256": "497aaa387288bba097a87918fef1fc4e7b1dca18d78a2599583f726b39d1f2dc"
+    },
+    {
+      "path": "work/production_model_diagnostics_v1.json",
+      "bytes": 7927,
+      "sha256": "da0cef2858c07644db496cd18a62fd0ae30b20479e1aaf3d179d817f74a11361"
+    },
+    {
+      "path": "work/scfbench_ood_hard_analysis_pilot_v1.json",
+      "bytes": 8865,
+      "sha256": "3ada65f3960cb07eeff311c01af0bbef3726c270d860381dcc158679f1f79897"
+    },
+    {
+      "path": "work/mechanistic_state_audit_v1.jsonl",
+      "bytes": 42801,
+      "sha256": "1e6525476f1a7a16938758dcb5c1643a76b13a5afa55b9b3aa246ff68c45b3bf"
+    },
+    {
+      "path": "work/mechanistic_physics_policy_pilot_v2.jsonl",
+      "bytes": 17135,
+      "sha256": "b174c78cc7b0d8b49308363ec4b387dcea402327db4ee4e97430bfdeff31a6d0"
+    },
+    {
+      "path": "work/dft_grid_curve_pilot_v1.jsonl",
+      "bytes": 183791,
+      "sha256": "9c2289fd94058166ecc15005a0e630515cca4d3e29e1be5e4b3a52348103073b"
+    },
+    {
+      "path": "work/dft_grid_curve_pilot_analysis_v1.json",
+      "bytes": 8889,
+      "sha256": "127bbb75ba2cdd9f29292f3bdc757083084eee4d4958bcba47a8087382111b20"
+    }
+  ]
+}

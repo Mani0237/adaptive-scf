@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "reference_grid_level": 5,
+  "energy_tolerance_hartree": 1e-05,
+  "dipole_tolerance_debye": 0.05,
+  "records": 6,
+  "comparisons": [
+    {
+      "both_converged": false,
+      "absolute_energy_error_hartree": null,
+      "dipole_vector_error_debye": null,
+      "grid_sensitive": true,
+      "base_molecule_id": "h4_rectangle_1p00",
+      "functional": "r2scan",
+      "basis": "def2-svp",
+      "strategy": "default",
+      "grid_level": 1,
+      "reference_grid": 5
+    },
+    {
+      "both_converged": true,
+      "absolute_energy_error_hartree": 5.075214073713141e-05,
+      "dipole_vector_error_debye": 0.001628008704343577,
+      "grid_sensitive": true,
+      "base_molecule_id": "no2_bend_134",
+      "functional": "r2scan",
+      "basis": "def2-svp",
+      "strategy": "default",
+      "grid_level": 1,
+      "reference_grid": 5
+    },
+    {
+      "both_converged": true,
+      "absolute_energy_error_hartree": 2.573005514250326e-05,
+      "dipole_vector_error_debye": 0.00029919657310886164,
+      "grid_sensitive": true,
+      "base_molecule_id": "ethylene_torsion_090",
+      "functional": "pbe0",
+      "basis": "def2-svp",
+      "strategy": "default",
+      "grid_level": 1,
+      "reference_grid": 5
+    }
+  ],
+  "stratified": {
+    "pbe0|default|grid1": {
+      "comparisons": 1,
+      "both_converged": 1,
+      "grid_sensitive": 1,
+      "median_absolute_energy_error_hartree": 2.573005514250326e-05,
+      "maximum_absolute_energy_error_hartree": 2.573005514250326e-05,
+      "median_dipole_vector_error_debye": 0.00029919657310886164
+    },
+    "r2scan|default|grid1": {
+      "comparisons": 2,
+      "both_converged": 1,
+      "grid_sensitive": 2,
+      "median_absolute_energy_error_hartree": 5.075214073713141e-05,
+      "maximum_absolute_energy_error_hartree": 5.075214073713141e-05,
+      "median_dipole_vector_error_debye": 0.001628008704343577
+    }
+  },
+  "grid_sensitive_count": 3
+}

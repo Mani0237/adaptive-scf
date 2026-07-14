@@ -1,0 +1,201 @@
+{
+  "samples": 42,
+  "families": 7,
+  "prefix_cycles": 5,
+  "cost_definition": {
+    "early_newton": "estimated five-cycle DIIS prefix + measured fresh Newton",
+    "default_then_fallback": "measured default; add measured fresh Newton only if default fails"
+  },
+  "policies": {
+    "ml_nested_cost_sensitive": {
+      "estimated_median_seconds": 6.107662040130433,
+      "estimated_mean_seconds": 11.057385517232243,
+      "estimated_p95_seconds": 36.23015522108497,
+      "estimated_max_seconds": 89.5443056932963,
+      "early_newton": 19,
+      "late_fallback": 1,
+      "unnecessary_early_newton": 5,
+      "newton_needed_recall": 0.9333333333333333,
+      "late_fallback_molecule_ids": [
+        "scfbench_main_12721_r2p00"
+      ],
+      "thresholds_by_held_out_family": {
+        "scfbench_main_parent_12721": 0.36,
+        "scfbench_main_parent_15046": 0.36,
+        "scfbench_main_parent_25239": 0.26,
+        "scfbench_main_parent_33607": 0.2,
+        "scfbench_main_parent_34407": 0.36,
+        "scfbench_main_parent_35288": 0.19,
+        "scfbench_main_parent_42293": 0.18
+      }
+    },
+    "small_gap": {
+      "estimated_median_seconds": 5.255272624500009,
+      "estimated_mean_seconds": 10.968362445724948,
+      "estimated_p95_seconds": 36.231291248184974,
+      "estimated_max_seconds": 89.5443056932963,
+      "early_newton": 11,
+      "late_fallback": 5,
+      "unnecessary_early_newton": 1,
+      "newton_needed_recall": 0.6666666666666666,
+      "late_fallback_molecule_ids": [
+        "scfbench_main_25239_r2p00",
+        "scfbench_main_33607_r3p00",
+        "scfbench_main_34407_r3p00",
+        "scfbench_main_42293_r2p50",
+        "scfbench_main_42293_r3p00"
+      ],
+      "thresholds_by_held_out_family": {
+        "scfbench_main_parent_12721": -0.036756871740917685,
+        "scfbench_main_parent_15046": -0.036756871740917685,
+        "scfbench_main_parent_25239": -0.036756871740917685,
+        "scfbench_main_parent_33607": -0.038471008845498034,
+        "scfbench_main_parent_34407": -0.036756871740917685,
+        "scfbench_main_parent_35288": -0.036756871740917685,
+        "scfbench_main_parent_42293": -0.03518199486576212
+      }
+    },
+    "large_gradient": {
+      "estimated_median_seconds": 6.107662040130433,
+      "estimated_mean_seconds": 11.930230682202389,
+      "estimated_p95_seconds": 41.08410581986968,
+      "estimated_max_seconds": 89.5443056932963,
+      "early_newton": 18,
+      "late_fallback": 3,
+      "unnecessary_early_newton": 6,
+      "newton_needed_recall": 0.8,
+      "late_fallback_molecule_ids": [
+        "scfbench_main_12721_r2p00",
+        "scfbench_main_12721_r2p50",
+        "scfbench_main_12721_r3p00"
+      ],
+      "thresholds_by_held_out_family": {
+        "scfbench_main_parent_12721": -0.22588715810448975,
+        "scfbench_main_parent_15046": -0.4216865249417884,
+        "scfbench_main_parent_25239": -0.4216865249417884,
+        "scfbench_main_parent_33607": -0.4216865249417884,
+        "scfbench_main_parent_34407": -0.44624895772838713,
+        "scfbench_main_parent_35288": -0.4216865249417884,
+        "scfbench_main_parent_42293": -0.4216865249417884
+      }
+    },
+    "large_density_change": {
+      "estimated_median_seconds": 5.734069061999993,
+      "estimated_mean_seconds": 10.854615619475046,
+      "estimated_p95_seconds": 36.23015522108497,
+      "estimated_max_seconds": 89.5443056932963,
+      "early_newton": 13,
+      "late_fallback": 4,
+      "unnecessary_early_newton": 2,
+      "newton_needed_recall": 0.7333333333333333,
+      "late_fallback_molecule_ids": [
+        "scfbench_main_12721_r2p00",
+        "scfbench_main_15046_r3p00",
+        "scfbench_main_25239_r2p50",
+        "scfbench_main_33607_r3p00"
+      ],
+      "thresholds_by_held_out_family": {
+        "scfbench_main_parent_12721": 0.31337387890884505,
+        "scfbench_main_parent_15046": 0.30160905656896375,
+        "scfbench_main_parent_25239": 0.30160905656896375,
+        "scfbench_main_parent_33607": 0.30160905656896375,
+        "scfbench_main_parent_34407": 0.30160905656896375,
+        "scfbench_main_parent_35288": 0.30160905656896375,
+        "scfbench_main_parent_42293": 0.28505507816910725
+      }
+    },
+    "large_energy_residual": {
+      "estimated_median_seconds": 6.2201598736304335,
+      "estimated_mean_seconds": 11.837916511248025,
+      "estimated_p95_seconds": 41.08410581986968,
+      "estimated_max_seconds": 89.5443056932963,
+      "early_newton": 18,
+      "late_fallback": 3,
+      "unnecessary_early_newton": 6,
+      "newton_needed_recall": 0.8,
+      "late_fallback_molecule_ids": [
+        "scfbench_main_12721_r2p00",
+        "scfbench_main_12721_r2p50",
+        "scfbench_main_12721_r3p00"
+      ],
+      "thresholds_by_held_out_family": {
+        "scfbench_main_parent_12721": -1.1377917359448413,
+        "scfbench_main_parent_15046": -1.759119705754509,
+        "scfbench_main_parent_25239": -1.803988049292222,
+        "scfbench_main_parent_33607": -1.759119705754509,
+        "scfbench_main_parent_34407": -1.759119705754509,
+        "scfbench_main_parent_35288": -1.759119705754509,
+        "scfbench_main_parent_42293": -1.759119705754509
+      }
+    },
+    "energy_oscillation": {
+      "estimated_median_seconds": 5.255272624500009,
+      "estimated_mean_seconds": 12.194166107889703,
+      "estimated_p95_seconds": 46.44109933509997,
+      "estimated_max_seconds": 94.80011570900001,
+      "early_newton": 6,
+      "late_fallback": 10,
+      "unnecessary_early_newton": 1,
+      "newton_needed_recall": 0.3333333333333333,
+      "late_fallback_molecule_ids": [
+        "scfbench_main_12721_r2p00",
+        "scfbench_main_12721_r2p50",
+        "scfbench_main_12721_r3p00",
+        "scfbench_main_25239_r2p00",
+        "scfbench_main_25239_r2p50",
+        "scfbench_main_25239_r3p00",
+        "scfbench_main_33607_r3p00",
+        "scfbench_main_34407_r2p50",
+        "scfbench_main_35288_r2p50",
+        "scfbench_main_35288_r3p00"
+      ],
+      "thresholds_by_held_out_family": {
+        "scfbench_main_parent_12721": 2.5,
+        "scfbench_main_parent_15046": 2.5,
+        "scfbench_main_parent_25239": 2.5,
+        "scfbench_main_parent_33607": 2.5,
+        "scfbench_main_parent_34407": 2.5,
+        "scfbench_main_parent_35288": 2.5,
+        "scfbench_main_parent_42293": 2.5
+      }
+    },
+    "always_default_with_late_fallback": {
+      "estimated_median_seconds": 5.255272624500009,
+      "estimated_mean_seconds": 12.69270925397619,
+      "estimated_p95_seconds": 46.44109933509997,
+      "estimated_max_seconds": 94.80011570900001,
+      "early_newton": 0,
+      "late_fallback": 15,
+      "unnecessary_early_newton": 0,
+      "newton_needed_recall": 0.0,
+      "late_fallback_molecule_ids": [
+        "scfbench_main_12721_r2p00",
+        "scfbench_main_12721_r2p50",
+        "scfbench_main_12721_r3p00",
+        "scfbench_main_15046_r2p50",
+        "scfbench_main_15046_r3p00",
+        "scfbench_main_25239_r2p00",
+        "scfbench_main_25239_r2p50",
+        "scfbench_main_25239_r3p00",
+        "scfbench_main_33607_r3p00",
+        "scfbench_main_34407_r2p50",
+        "scfbench_main_34407_r3p00",
+        "scfbench_main_35288_r2p50",
+        "scfbench_main_35288_r3p00",
+        "scfbench_main_42293_r2p50",
+        "scfbench_main_42293_r3p00"
+      ]
+    },
+    "always_newton_after_prefix": {
+      "estimated_median_seconds": 11.021533587846157,
+      "estimated_mean_seconds": 14.393498695301146,
+      "estimated_p95_seconds": 36.13345424467496,
+      "estimated_max_seconds": 89.5443056932963,
+      "early_newton": 42,
+      "late_fallback": 0,
+      "unnecessary_early_newton": 27,
+      "newton_needed_recall": 1.0,
+      "late_fallback_molecule_ids": []
+    }
+  }
+}

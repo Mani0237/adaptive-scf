@@ -1,0 +1,12 @@
+{
+  "validation": "leave-one-chemical-family-out-live",
+  "models": {
+    "scfbench_main_parent_12721": "fold_scfbench_main_parent_12721.joblib",
+    "scfbench_main_parent_15046": "fold_scfbench_main_parent_15046.joblib",
+    "scfbench_main_parent_25239": "fold_scfbench_main_parent_25239.joblib",
+    "scfbench_main_parent_33607": "fold_scfbench_main_parent_33607.joblib",
+    "scfbench_main_parent_34407": "fold_scfbench_main_parent_34407.joblib",
+    "scfbench_main_parent_35288": "fold_scfbench_main_parent_35288.joblib",
+    "scfbench_main_parent_42293": "fold_scfbench_main_parent_42293.joblib"
+  }
+}

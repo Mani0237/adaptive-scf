@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "records": 600,
+  "complete_pairs": 300,
+  "incomplete_pairs": 0,
+  "parents": 20,
+  "adaptive_converged": 300,
+  "newton_converged": 300,
+  "mean_adaptive_minus_newton_seconds": -3.971703114019972,
+  "median_adaptive_minus_newton_seconds": -3.12515993749912,
+  "mean_adaptive_over_newton_ratio": 0.7683069767655005,
+  "parent_clustered_ci95_seconds": [
+    -6.107529718413424,
+    -2.080737818638099
+  ],
+  "probability_adaptive_is_faster": 1.0,
+  "order_effect": {
+    "adaptive_first": {
+      "pairs": 150,
+      "mean_difference_seconds": -4.274615368086662
+    },
+    "newton_first": {
+      "pairs": 150,
+      "mean_difference_seconds": -3.6687908599532815
+    }
+  },
+  "parent_mean_differences_seconds": {
+    "scfbench_main_parent_20142": -7.396891258133165,
+    "scfbench_main_parent_23596": -8.863427341732947,
+    "scfbench_main_parent_20995": -7.128215205399864,
+    "scfbench_main_parent_14216": -2.7023789081335488,
+    "scfbench_main_parent_34899": -1.8115490863998767,
+    "scfbench_main_parent_19424": 1.2231608778000427,
+    "scfbench_main_parent_29751": -4.126418263933355,
+    "scfbench_main_parent_09506": -0.9360206555329152,
+    "scfbench_main_parent_14400": -2.1161466056001017,
+    "scfbench_main_parent_14010": -7.405509272333389,
+    "scfbench_main_parent_43529": 1.5085898027998004,
+    "scfbench_main_parent_34107": -10.49008199419978,
+    "scfbench_main_parent_38081": -17.02997963333302,
+    "scfbench_main_parent_27181": -0.25612680273376703,
+    "scfbench_main_parent_11029": -0.4846469582670276,
+    "scfbench_main_parent_14878": -1.7518918668002395,
+    "scfbench_main_parent_41605": 1.4787944695333408,
+    "scfbench_main_parent_07720": -8.181176480466092,
+    "scfbench_main_parent_28522": -1.54316385566702,
+    "scfbench_main_parent_32015": -1.4209832418665125
+  }
+}

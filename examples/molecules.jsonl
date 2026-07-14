@@ -1,0 +1,5 @@
+{"molecule_id":"h2_eq","family":"h2_scan","atoms":"H 0 0 0; H 0 0 0.74","basis":"sto-3g","xc":"pbe"}
+{"molecule_id":"h2_stretched","family":"h2_scan","atoms":"H 0 0 0; H 0 0 3.00","basis":"sto-3g","xc":"pbe"}
+{"molecule_id":"water","family":"small_closed_shell","atoms":"O 0 0 0; H 0.758 0 0.504; H -0.758 0 0.504","basis":"sto-3g","xc":"pbe"}
+{"molecule_id":"oh_radical","family":"small_radical","atoms":"O 0 0 0; H 0 0 0.97","spin":1,"basis":"sto-3g","xc":"pbe"}
+

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "frozen_before_production": true,
+  "split_unit": "complete chemical or mechanistic family",
+  "purpose": "post-benchmark physics-aware multi-action controller development",
+  "splits": {
+    "train": [
+      "ch",
+      "co",
+      "ethane_torsion",
+      "f2",
+      "feo_quintet",
+      "h2",
+      "n2",
+      "nh3_f2_charge_transfer",
+      "no",
+      "no_cation",
+      "o2_anion",
+      "o2_triplet",
+      "oh"
+    ],
+    "calibration": [
+      "h2_dissociation",
+      "h2o2_torsion",
+      "n2_dissociation",
+      "nio_triplet"
+    ],
+    "test": [
+      "cuo_doublet",
+      "ethylene_torsional_diradical",
+      "h4_rectangular_degeneracy",
+      "no2_open_shell_bending",
+      "zundel_proton_transfer"
+    ]
+  },
+  "test_rationale": {
+    "cuo_doublet": "unseen transition-metal doublet",
+    "ethylene_torsional_diradical": "pi-bond breaking and diradical character",
+    "h4_rectangular_degeneracy": "symmetry-driven orbital degeneracy",
+    "no2_open_shell_bending": "open-shell orbital reordering",
+    "zundel_proton_transfer": "charged proton-transfer coordinate"
+  }
+}
