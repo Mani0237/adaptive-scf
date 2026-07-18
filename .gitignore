@@ -18,7 +18,9 @@ manuscript/*.fls
 manuscript/*.log
 manuscript/*.out
 work/*.lock
+work/.mplconfig/
 work/hpc/
+work/hpc_analysis_fixed_v1/fixed_*_rows.jsonl
 work/diverse_challenge_smoke*
 work/paired_density_reuse_smoke*
 data/diverse_challenge_smoke_v1.jsonl
