@@ -1,0 +1,1965 @@
+{
+  "runs": 19800,
+  "molecules": 3300,
+  "strategies": {
+    "adiis": {
+      "runs": 3300,
+      "converged": 2490,
+      "convergence_rate": 0.7545454545454545,
+      "median_wall_seconds": 4.68591474276036,
+      "median_iterations": 16.0
+    },
+    "damped": {
+      "runs": 3300,
+      "converged": 2610,
+      "convergence_rate": 0.7909090909090909,
+      "median_wall_seconds": 3.6649279482662678,
+      "median_iterations": 11.0
+    },
+    "default": {
+      "runs": 3300,
+      "converged": 2663,
+      "convergence_rate": 0.806969696969697,
+      "median_wall_seconds": 3.2045398727059364,
+      "median_iterations": 9
+    },
+    "ediis": {
+      "runs": 3300,
+      "converged": 345,
+      "convergence_rate": 0.10454545454545454,
+      "median_wall_seconds": 4.6153705029864796,
+      "median_iterations": 31
+    },
+    "level_shift": {
+      "runs": 3300,
+      "converged": 2091,
+      "convergence_rate": 0.6336363636363637,
+      "median_wall_seconds": 4.741729743778706,
+      "median_iterations": 15
+    },
+    "newton": {
+      "runs": 3300,
+      "converged": 3278,
+      "convergence_rate": 0.9933333333333333,
+      "median_wall_seconds": 5.326763214543462,
+      "median_iterations": 4.0
+    }
+  },
+  "oracle": {
+    "converged": 3280,
+    "convergence_rate": 0.9939393939393939,
+    "unsolved_molecule_ids": [
+      "cuo_doublet_stretch_2p20__lda_def2-svp_grid3",
+      "cuo_doublet_stretch_2p20__pbe_def2-svp_grid3",
+      "cuo_doublet_stretch_3p10__pbe_def2-svp_grid3",
+      "cuo_doublet_stretch_3p10__r2scan_def2-svp_grid3",
+      "cuo_doublet_stretch_3p40__lda_def2-svp_grid3",
+      "cuo_doublet_stretch_3p40__pbe_def2-tzvp_grid3",
+      "cuo_doublet_stretch_3p40__r2scan_def2-tzvp_grid3",
+      "cuo_doublet_stretch_3p70__pbe_def2-tzvp_grid3",
+      "cuo_doublet_stretch_3p70__r2scan_def2-tzvp_grid3",
+      "feo_quintet_stretch_2p20__lda_def2-tzvp_grid3",
+      "feo_quintet_stretch_2p50__lda_def2-tzvp_grid3",
+      "feo_quintet_stretch_2p80__lda_def2-tzvp_grid3",
+      "feo_quintet_stretch_2p80__pbe_def2-tzvp_grid3",
+      "feo_quintet_stretch_3p10__lda_def2-tzvp_grid3",
+      "feo_quintet_stretch_3p10__pbe_def2-tzvp_grid3",
+      "feo_quintet_stretch_3p10__r2scan_def2-tzvp_grid3",
+      "feo_quintet_stretch_3p40__pbe_def2-tzvp_grid3",
+      "feo_quintet_stretch_3p70__lda_def2-tzvp_grid3",
+      "feo_quintet_stretch_4p00__lda_def2-tzvp_grid3",
+      "feo_quintet_stretch_4p00__r2scan_def2-tzvp_grid3"
+    ]
+  },
+  "energy_tolerance_hartree": 1e-05,
+  "electronic_solution_disagreements": [
+    {
+      "molecule_id": "allyl_radical_central_2p30__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.010867839868382134
+    },
+    {
+      "molecule_id": "allyl_radical_central_2p30__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.0033380007935193134
+    },
+    {
+      "molecule_id": "allyl_radical_central_2p30__lda_def2-svp_grid3",
+      "energy_spread_hartree": 0.037232423902651135
+    },
+    {
+      "molecule_id": "allyl_radical_central_2p30__lda_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.028894092468135568
+    },
+    {
+      "molecule_id": "allyl_radical_central_2p30__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.004600718163260353
+    },
+    {
+      "molecule_id": "allyl_radical_central_2p30__pbe_def2-svp_grid3",
+      "energy_spread_hartree": 0.0179718043949606
+    },
+    {
+      "molecule_id": "allyl_radical_central_2p30__pbe_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.012441165228381124
+    },
+    {
+      "molecule_id": "allyl_radical_central_2p30__r2scan_def2-svp_grid3",
+      "energy_spread_hartree": 0.04785920345233308
+    },
+    {
+      "molecule_id": "allyl_radical_central_2p30__r2scan_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.04075092430156246
+    },
+    {
+      "molecule_id": "allyl_radical_central_2p54__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.010089581762912303
+    },
+    {
+      "molecule_id": "allyl_radical_central_2p54__lda_def2-svp_grid3",
+      "energy_spread_hartree": 0.03584372312948858
+    },
+    {
+      "molecule_id": "allyl_radical_central_2p54__lda_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.029988900143024466
+    },
+    {
+      "molecule_id": "allyl_radical_central_2p54__pbe_def2-svp_grid3",
+      "energy_spread_hartree": 0.021844622039253636
+    },
+    {
+      "molecule_id": "allyl_radical_central_2p54__pbe_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.017153995362889418
+    },
+    {
+      "molecule_id": "allyl_radical_central_2p54__r2scan_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.032519629745451084
+    },
+    {
+      "molecule_id": "allyl_radical_central_2p78__lda_def2-svp_grid3",
+      "energy_spread_hartree": 0.052985586502245496
+    },
+    {
+      "molecule_id": "allyl_radical_central_2p78__lda_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.022590188985589066
+    },
+    {
+      "molecule_id": "allyl_radical_central_2p78__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.01649979220496789
+    },
+    {
+      "molecule_id": "allyl_radical_central_2p78__pbe_def2-svp_grid3",
+      "energy_spread_hartree": 0.013341799074481742
+    },
+    {
+      "molecule_id": "allyl_radical_central_3p02__lda_def2-svp_grid3",
+      "energy_spread_hartree": 0.04030221009676893
+    },
+    {
+      "molecule_id": "allyl_radical_central_3p26__lda_def2-svp_grid3",
+      "energy_spread_hartree": 0.07094166597440221
+    },
+    {
+      "molecule_id": "allyl_radical_central_3p26__lda_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.054677850625921565
+    },
+    {
+      "molecule_id": "allyl_radical_central_3p26__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.023289210100131186
+    },
+    {
+      "molecule_id": "allyl_radical_central_3p26__r2scan_def2-svp_grid3",
+      "energy_spread_hartree": 0.05972443588666465
+    },
+    {
+      "molecule_id": "allyl_radical_central_3p26__r2scan_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.02172759417911152
+    },
+    {
+      "molecule_id": "allyl_radical_central_3p50__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.018984136957271858
+    },
+    {
+      "molecule_id": "allyl_radical_central_3p50__lda_def2-svp_grid3",
+      "energy_spread_hartree": 0.07994800785263578
+    },
+    {
+      "molecule_id": "allyl_radical_central_3p50__lda_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.0628884120234261
+    },
+    {
+      "molecule_id": "allyl_radical_central_3p50__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 3.2844316791624806e-05
+    },
+    {
+      "molecule_id": "allyl_radical_central_3p50__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.00799054900437568
+    },
+    {
+      "molecule_id": "allyl_radical_central_3p50__r2scan_def2-svp_grid3",
+      "energy_spread_hartree": 0.03594391278076614
+    },
+    {
+      "molecule_id": "allyl_radical_central_3p50__r2scan_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.031655988216101605
+    },
+    {
+      "molecule_id": "biphenyl_torsion_015__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.010210847788812316
+    },
+    {
+      "molecule_id": "biphenyl_torsion_015__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.01479879626458569
+    },
+    {
+      "molecule_id": "biphenyl_torsion_075__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.011138437540012092
+    },
+    {
+      "molecule_id": "biphenyl_torsion_090__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.003100481961382684
+    },
+    {
+      "molecule_id": "biphenyl_torsion_090__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.0037009634474998165
+    },
+    {
+      "molecule_id": "biphenyl_torsion_105__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.011138437035015158
+    },
+    {
+      "molecule_id": "biphenyl_torsion_165__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.010210847757662123
+    },
+    {
+      "molecule_id": "biphenyl_torsion_165__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.014798796172499351
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_1p30__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.016473151895809224
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_1p30__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.018366459246379918
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_1p30__lda_def2-svp_grid3",
+      "energy_spread_hartree": 0.004414940289962033
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_1p30__lda_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.000662018464268499
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_1p30__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.017726021503847278
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_1p30__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.01954298816124833
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_1p30__pbe_def2-svp_grid3",
+      "energy_spread_hartree": 0.003520489106875857
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_1p30__r2scan_def2-svp_grid3",
+      "energy_spread_hartree": 0.008730640565687509
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_1p30__r2scan_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.013434355437979661
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_1p60__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.030260880345608143
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_1p60__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.05668024835892993
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_1p60__lda_def2-svp_grid3",
+      "energy_spread_hartree": 0.013251187323888303
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_1p60__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.028674782488110395
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_1p60__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.06545183769495111
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_1p60__r2scan_def2-svp_grid3",
+      "energy_spread_hartree": 0.021763568042757697
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_1p90__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.10721803790413276
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_1p90__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.027327002625227692
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_1p90__lda_def2-svp_grid3",
+      "energy_spread_hartree": 0.03613831236452825
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_1p90__lda_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.04054075548106084
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_1p90__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.009068532729443746
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_1p90__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.030775189303923867
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_1p90__pbe_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.020049384895699518
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_1p90__r2scan_def2-svp_grid3",
+      "energy_spread_hartree": 0.03131966413104692
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_1p90__r2scan_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.028548292659792196
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_2p20__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.037304907197665216
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_2p20__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.10335945985717387
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_2p20__lda_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.05800712447486944
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_2p20__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.05408800590819851
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_2p20__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.03791978025716958
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_2p20__pbe_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.031070401216936716
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_2p20__r2scan_def2-svp_grid3",
+      "energy_spread_hartree": 0.05758254921612149
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_2p20__r2scan_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.0151355843022003
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_2p50__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.051922952303840475
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_2p50__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.02224813111232038
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_2p50__lda_def2-svp_grid3",
+      "energy_spread_hartree": 0.10024368628963032
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_2p50__lda_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.06691279809716377
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_2p50__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.05906238731240876
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_2p50__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.014431820206368684
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_2p50__pbe_def2-svp_grid3",
+      "energy_spread_hartree": 0.158892206913265
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_2p50__r2scan_def2-svp_grid3",
+      "energy_spread_hartree": 0.044261493948312136
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_2p50__r2scan_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.05829502856396118
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_2p80__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.055484718924347476
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_2p80__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.09981575409291565
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_2p80__lda_def2-svp_grid3",
+      "energy_spread_hartree": 0.07481771637202428
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_2p80__lda_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.07072111341565801
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_2p80__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.0603678333611839
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_2p80__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.05594205878854552
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_2p80__pbe_def2-svp_grid3",
+      "energy_spread_hartree": 0.0016021996231501134
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_2p80__pbe_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.03788908611612385
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_2p80__r2scan_def2-svp_grid3",
+      "energy_spread_hartree": 0.06462622413862107
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_2p80__r2scan_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.0604104026371175
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_3p10__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.04093552291266178
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_3p10__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.037448974884881636
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_3p10__lda_def2-svp_grid3",
+      "energy_spread_hartree": 0.0005061952825684557
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_3p10__lda_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.0985357897703949
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_3p10__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.04462292546506319
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_3p10__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.041207853863028276
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_3p10__pbe_def2-svp_grid3",
+      "energy_spread_hartree": 0.04146227823751758
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_3p10__pbe_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.04091119495893736
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_3p10__r2scan_def2-svp_grid3",
+      "energy_spread_hartree": 0.12293267070012348
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_3p10__r2scan_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.06132774243852168
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_3p40__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.04132414322572231
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_3p40__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.03818466391366826
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_3p40__lda_def2-svp_grid3",
+      "energy_spread_hartree": 0.0002461647638796194
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_3p40__lda_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.0002493645745289541
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_3p40__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.18679590811376556
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_3p40__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.056365330107809086
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_3p40__pbe_def2-svp_grid3",
+      "energy_spread_hartree": 0.041430543295234656
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_3p40__pbe_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.05236797378191227
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_3p40__r2scan_def2-svp_grid3",
+      "energy_spread_hartree": 0.04661456205833758
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_3p40__r2scan_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.00018604563545920882
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_3p70__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 9.002746953967744e-05
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_3p70__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.038098535359480934
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_3p70__lda_def2-svp_grid3",
+      "energy_spread_hartree": 0.22281023374904407
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_3p70__lda_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.1040470042434265
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_3p70__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.06109827039632876
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_3p70__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.8820590905166341
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_3p70__pbe_def2-svp_grid3",
+      "energy_spread_hartree": 0.057036381082895105
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_3p70__pbe_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.039495778281718685
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_3p70__r2scan_def2-svp_grid3",
+      "energy_spread_hartree": 0.20473101345174882
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_3p70__r2scan_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.13230920646576294
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_4p00__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 1.4302830588298718
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_4p00__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.05211363678145631
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_4p00__lda_def2-svp_grid3",
+      "energy_spread_hartree": 0.07233906307254756
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_4p00__lda_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.08259537193825395
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_4p00__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 1.394041751012253
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_4p00__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.04173155383969629
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_4p00__pbe_def2-svp_grid3",
+      "energy_spread_hartree": 1.366178227457965
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_4p00__pbe_def2-tzvp_grid3",
+      "energy_spread_hartree": 8.315382638102164e-05
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_4p00__r2scan_def2-svp_grid3",
+      "energy_spread_hartree": 0.0768948247358594
+    },
+    {
+      "molecule_id": "cn_doublet_stretch_4p00__r2scan_def2-tzvp_grid3",
+      "energy_spread_hartree": 3.223807244978616e-05
+    },
+    {
+      "molecule_id": "co_stretch_2p80__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.6516751628354314
+    },
+    {
+      "molecule_id": "co_stretch_2p80__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.6472262265315294
+    },
+    {
+      "molecule_id": "co_stretch_3p40__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.014032223162004698
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_0p70__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.0012385333163820178
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_0p70__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.003551424885472443
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_0p70__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.0015748844275549345
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_0p70__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.0008925292872845603
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_0p70__r2scan_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.006362840088513622
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_1p00__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.04258074807648882
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_1p00__lda_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.25532917792929766
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_1p00__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.04199717686583426
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_1p30__lda_def2-svp_grid3",
+      "energy_spread_hartree": 0.1492484203999993
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_1p30__pbe_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.14751964826359654
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_1p30__r2scan_def2-svp_grid3",
+      "energy_spread_hartree": 0.1411308490405645
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_1p30__r2scan_def2-tzvp_grid3",
+      "energy_spread_hartree": 1.1390241979825078e-05
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_1p60__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.14940267242332084
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_1p60__lda_def2-svp_grid3",
+      "energy_spread_hartree": 1.379068224974617
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_1p60__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.015448269563194117
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_1p60__pbe_def2-svp_grid3",
+      "energy_spread_hartree": 0.06799747552736335
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_1p60__r2scan_def2-tzvp_grid3",
+      "energy_spread_hartree": 1.0207830200670287e-05
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_1p90__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.01976059373419048
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_1p90__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.01853664012514855
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_1p90__lda_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.12240645143128859
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_1p90__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.09386740497689061
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_1p90__pbe_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.16609750658835765
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_1p90__r2scan_def2-svp_grid3",
+      "energy_spread_hartree": 1.5920458959851658
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_1p90__r2scan_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.15987555756601068
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_2p20__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 2.1732513627575827
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_2p20__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.020880893178627957
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_2p20__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.16274430056887468
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_2p20__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.16604322293574114
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_2p20__r2scan_def2-svp_grid3",
+      "energy_spread_hartree": 1.6279297538465016
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_2p20__r2scan_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.16557030636545278
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_2p50__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 1.4245999932343238
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_2p50__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.022147015483369614
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_2p50__lda_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.03391419537842921
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_2p50__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.16506525836712171
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_2p50__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.17710207199115757
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_2p50__r2scan_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.4711766825043924
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_2p80__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 1.4194439616192085
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_2p80__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.022948411325160123
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_2p80__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.8547825958926296
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_2p80__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.025484095340743806
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_2p80__r2scan_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.020499899977721725
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_3p10__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 1.0506932231592145
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_3p10__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.023488191550086412
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_3p10__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 1.1174314255492845
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_3p10__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 6.546535837514966e-05
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_3p40__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.025189480531707886
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_3p40__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.024762990924955375
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_3p40__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 1.1501661663735376
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_3p40__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.027004487877093197
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_3p70__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.025439638981879398
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_3p70__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.0239899025948489
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_3p70__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 1.1857313171358328
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_3p70__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 1.389072898599352
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_4p00__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 2.5271029390335116
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_4p00__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.024302454440885413
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_4p00__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 1.2103107035629819
+    },
+    {
+      "molecule_id": "cuo_doublet_stretch_4p00__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 2.191606931031629
+    },
+    {
+      "molecule_id": "ethylene_twist_090__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.046399016749830935
+    },
+    {
+      "molecule_id": "ethylene_twist_090__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.04555170879149273
+    },
+    {
+      "molecule_id": "f2_stretch_4p00__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.0001540190742730374
+    },
+    {
+      "molecule_id": "f2_stretch_4p00__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.00019128231588183553
+    },
+    {
+      "molecule_id": "feo_quintet_stretch_0p70__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 1.099366774004011
+    },
+    {
+      "molecule_id": "feo_quintet_stretch_0p70__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.12841868524833444
+    },
+    {
+      "molecule_id": "feo_quintet_stretch_0p70__lda_def2-svp_grid3",
+      "energy_spread_hartree": 1.1004999897738799
+    },
+    {
+      "molecule_id": "feo_quintet_stretch_0p70__lda_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.11902653358265525
+    },
+    {
+      "molecule_id": "feo_quintet_stretch_0p70__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 1.0979200051613134
+    },
+    {
+      "molecule_id": "feo_quintet_stretch_0p70__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.1279173258276387
+    },
+    {
+      "molecule_id": "feo_quintet_stretch_0p70__pbe_def2-svp_grid3",
+      "energy_spread_hartree": 1.1385388031912953
+    },
+    {
+      "molecule_id": "feo_quintet_stretch_0p70__pbe_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.12494811530609695
+    },
+    {
+      "molecule_id": "feo_quintet_stretch_0p70__r2scan_def2-svp_grid3",
+      "energy_spread_hartree": 1.176742151417102
+    },
+    {
+      "molecule_id": "feo_quintet_stretch_0p70__r2scan_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.13299427761330662
+    },
+    {
+      "molecule_id": "feo_quintet_stretch_1p00__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.030194064383977093
+    },
+    {
+      "molecule_id": "feo_quintet_stretch_1p00__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.05878369572064912
+    },
+    {
+      "molecule_id": "feo_quintet_stretch_1p00__lda_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.0609399552981813
+    },
+    {
+      "molecule_id": "feo_quintet_stretch_1p00__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 6.412486095541681e-05
+    },
+    {
+      "molecule_id": "feo_quintet_stretch_1p00__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.05117014362599548
+    },
+    {
+      "molecule_id": "feo_quintet_stretch_1p00__pbe_def2-svp_grid3",
+      "energy_spread_hartree": 0.7773525289906047
+    },
+    {
+      "molecule_id": "feo_quintet_stretch_1p00__pbe_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.24484552200487997
+    },
+    {
+      "molecule_id": "feo_quintet_stretch_1p00__r2scan_def2-svp_grid3",
+      "energy_spread_hartree": 0.0005669104461958341
+    },
+    {
+      "molecule_id": "feo_quintet_stretch_1p00__r2scan_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.0608835571954387
+    },
+    {
+      "molecule_id": "feo_quintet_stretch_1p30__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.016042800031527804
+    },
+    {
+      "molecule_id": "feo_quintet_stretch_1p30__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.0035464490122194547
+    },
+    {
+      "molecule_id": "feo_quintet_stretch_1p30__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.6048372981620105
+    },
+    {
+      "molecule_id": "feo_quintet_stretch_1p30__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.10759705835607747
+    },
+    {
+      "molecule_id": "feo_quintet_stretch_1p30__pbe_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.18355092808565132
+    },
+    {
+      "molecule_id": "feo_quintet_stretch_1p30__r2scan_def2-svp_grid3",
+      "energy_spread_hartree": 6.763856367797416e-05
+    },
+    {
+      "molecule_id": "feo_quintet_stretch_1p30__r2scan_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.19110476672631194
+    },
+    {
+      "molecule_id": "feo_quintet_stretch_1p60__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.011648329114223088
+    },
+    {
+      "molecule_id": "feo_quintet_stretch_1p90__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.012316605659407287
+    },
+    {
+      "molecule_id": "feo_quintet_stretch_1p90__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.13058688883620562
+    },
+    {
+      "molecule_id": "feo_quintet_stretch_1p90__r2scan_def2-svp_grid3",
+      "energy_spread_hartree": 1.4184194469635258e-05
+    },
+    {
+      "molecule_id": "feo_quintet_stretch_2p20__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.01578775149619105
+    },
+    {
+      "molecule_id": "feo_quintet_stretch_2p20__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.11149051194479398
+    },
+    {
+      "molecule_id": "feo_quintet_stretch_2p80__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 10.033233939548381
+    },
+    {
+      "molecule_id": "feo_quintet_stretch_3p70__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 10.172768699788094
+    },
+    {
+      "molecule_id": "feo_quintet_stretch_3p70__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.17634671114728917
+    },
+    {
+      "molecule_id": "feo_quintet_stretch_4p00__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 10.272238476323537
+    },
+    {
+      "molecule_id": "feo_quintet_stretch_4p00__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 10.200323192008
+    },
+    {
+      "molecule_id": "feo_quintet_stretch_4p00__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.103707943599602
+    },
+    {
+      "molecule_id": "glycine_zwitterion_transfer_105__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.0032547413424595106
+    },
+    {
+      "molecule_id": "glycine_zwitterion_transfer_120__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.003775833366489678
+    },
+    {
+      "molecule_id": "glycine_zwitterion_transfer_120__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.0018456191540963118
+    },
+    {
+      "molecule_id": "glycine_zwitterion_transfer_120__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.001790203726955042
+    },
+    {
+      "molecule_id": "glycine_zwitterion_transfer_120__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.0005030738908544663
+    },
+    {
+      "molecule_id": "glycine_zwitterion_transfer_135__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.02196942818682146
+    },
+    {
+      "molecule_id": "glycine_zwitterion_transfer_135__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.02155664266859958
+    },
+    {
+      "molecule_id": "glycine_zwitterion_transfer_135__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.001031970602923593
+    },
+    {
+      "molecule_id": "glycine_zwitterion_transfer_135__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.0003643656642680071
+    },
+    {
+      "molecule_id": "glycine_zwitterion_transfer_150__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.03755159426532373
+    },
+    {
+      "molecule_id": "glycine_zwitterion_transfer_150__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.033844538691596426
+    },
+    {
+      "molecule_id": "glycine_zwitterion_transfer_150__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.028325604347514854
+    },
+    {
+      "molecule_id": "glycine_zwitterion_transfer_150__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.025715771192494685
+    },
+    {
+      "molecule_id": "glycine_zwitterion_transfer_165__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.035756614814260956
+    },
+    {
+      "molecule_id": "glycine_zwitterion_transfer_165__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.027471849073776866
+    },
+    {
+      "molecule_id": "glycine_zwitterion_transfer_180__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.033345687598341556
+    },
+    {
+      "molecule_id": "hf_stretch_2p80__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.19548464796037024
+    },
+    {
+      "molecule_id": "hf_stretch_2p80__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.15120960831403352
+    },
+    {
+      "molecule_id": "hf_stretch_2p80__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.18324101712774166
+    },
+    {
+      "molecule_id": "hf_stretch_2p80__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.14378059553469313
+    },
+    {
+      "molecule_id": "hf_stretch_2p80__r2scan_def2-svp_grid3",
+      "energy_spread_hartree": 0.19833350576278974
+    },
+    {
+      "molecule_id": "hf_stretch_2p80__r2scan_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.15742741168158148
+    },
+    {
+      "molecule_id": "hf_stretch_3p10__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.1979132416072389
+    },
+    {
+      "molecule_id": "hf_stretch_3p10__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.15152622374648672
+    },
+    {
+      "molecule_id": "hf_stretch_3p10__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.18471709959666782
+    },
+    {
+      "molecule_id": "hf_stretch_3p10__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.14325327282784883
+    },
+    {
+      "molecule_id": "hf_stretch_3p70__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.16130103257444262
+    },
+    {
+      "molecule_id": "lif_stretch_3p10__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.011826555327061783
+    },
+    {
+      "molecule_id": "lif_stretch_3p10__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.041149512868301485
+    },
+    {
+      "molecule_id": "lif_stretch_3p10__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.01263959783700841
+    },
+    {
+      "molecule_id": "lif_stretch_3p40__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.01767017706085028
+    },
+    {
+      "molecule_id": "no2_bend_100__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.03659497685208635
+    },
+    {
+      "molecule_id": "no2_bend_100__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.03715042875268182
+    },
+    {
+      "molecule_id": "no2_bend_100__lda_def2-svp_grid3",
+      "energy_spread_hartree": 0.03282128232916648
+    },
+    {
+      "molecule_id": "no2_bend_100__lda_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.03325849200416542
+    },
+    {
+      "molecule_id": "no2_bend_100__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.03726533179155922
+    },
+    {
+      "molecule_id": "no2_bend_100__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.037932988089039554
+    },
+    {
+      "molecule_id": "no2_bend_100__pbe_def2-svp_grid3",
+      "energy_spread_hartree": 0.03300035252038924
+    },
+    {
+      "molecule_id": "no2_bend_100__pbe_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.033579864674834425
+    },
+    {
+      "molecule_id": "no2_bend_100__r2scan_def2-svp_grid3",
+      "energy_spread_hartree": 0.035790129657073066
+    },
+    {
+      "molecule_id": "no2_bend_100__r2scan_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.036498212593301105
+    },
+    {
+      "molecule_id": "no2_bend_105__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.005463307440777498
+    },
+    {
+      "molecule_id": "no2_bend_105__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.0068278104561159125
+    },
+    {
+      "molecule_id": "no2_bend_105__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.005489115843033687
+    },
+    {
+      "molecule_id": "no2_bend_105__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.0069012594107675795
+    },
+    {
+      "molecule_id": "no2_bend_105__r2scan_def2-svp_grid3",
+      "energy_spread_hartree": 0.004400905922011589
+    },
+    {
+      "molecule_id": "no2_bend_105__r2scan_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.005749361101436534
+    },
+    {
+      "molecule_id": "no2_bend_110__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.022401081635564424
+    },
+    {
+      "molecule_id": "no2_bend_110__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.020368463386091662
+    },
+    {
+      "molecule_id": "no_doublet_stretch_1p30__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.008491449974087573
+    },
+    {
+      "molecule_id": "no_doublet_stretch_1p30__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.007742038527965178
+    },
+    {
+      "molecule_id": "no_doublet_stretch_1p30__r2scan_def2-svp_grid3",
+      "energy_spread_hartree": 0.004849634991387575
+    },
+    {
+      "molecule_id": "no_doublet_stretch_1p30__r2scan_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.0044580638003424156
+    },
+    {
+      "molecule_id": "no_doublet_stretch_1p60__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.02281128367224028
+    },
+    {
+      "molecule_id": "no_doublet_stretch_1p60__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.06630982722475665
+    },
+    {
+      "molecule_id": "no_doublet_stretch_1p60__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.0632712624289411
+    },
+    {
+      "molecule_id": "no_doublet_stretch_1p60__pbe_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.013562418963488199
+    },
+    {
+      "molecule_id": "no_doublet_stretch_1p60__r2scan_def2-svp_grid3",
+      "energy_spread_hartree": 0.05134477351771238
+    },
+    {
+      "molecule_id": "no_doublet_stretch_1p60__r2scan_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.04930602525047334
+    },
+    {
+      "molecule_id": "no_doublet_stretch_1p90__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.1115011331564233
+    },
+    {
+      "molecule_id": "no_doublet_stretch_1p90__lda_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.051670189405655265
+    },
+    {
+      "molecule_id": "no_doublet_stretch_1p90__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.0393988331547348
+    },
+    {
+      "molecule_id": "no_doublet_stretch_1p90__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.13403865920102476
+    },
+    {
+      "molecule_id": "no_doublet_stretch_1p90__pbe_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.03567277192803431
+    },
+    {
+      "molecule_id": "no_doublet_stretch_1p90__r2scan_def2-svp_grid3",
+      "energy_spread_hartree": 0.056603839178620774
+    },
+    {
+      "molecule_id": "no_doublet_stretch_1p90__r2scan_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.03567708274090364
+    },
+    {
+      "molecule_id": "no_doublet_stretch_2p20__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.06126506627100525
+    },
+    {
+      "molecule_id": "no_doublet_stretch_2p20__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.061163025054952413
+    },
+    {
+      "molecule_id": "no_doublet_stretch_2p20__lda_def2-svp_grid3",
+      "energy_spread_hartree": 0.009167551661050766
+    },
+    {
+      "molecule_id": "no_doublet_stretch_2p20__lda_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.21061253077118636
+    },
+    {
+      "molecule_id": "no_doublet_stretch_2p20__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.06959831386475912
+    },
+    {
+      "molecule_id": "no_doublet_stretch_2p20__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.04109244209567464
+    },
+    {
+      "molecule_id": "no_doublet_stretch_2p20__pbe_def2-svp_grid3",
+      "energy_spread_hartree": 0.010238944717542608
+    },
+    {
+      "molecule_id": "no_doublet_stretch_2p20__pbe_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.011341503433669686
+    },
+    {
+      "molecule_id": "no_doublet_stretch_2p20__r2scan_def2-svp_grid3",
+      "energy_spread_hartree": 0.04487688296461556
+    },
+    {
+      "molecule_id": "no_doublet_stretch_2p20__r2scan_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.05831973914044397
+    },
+    {
+      "molecule_id": "no_doublet_stretch_2p50__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.06566332081072801
+    },
+    {
+      "molecule_id": "no_doublet_stretch_2p50__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.03777144687370537
+    },
+    {
+      "molecule_id": "no_doublet_stretch_2p50__lda_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.0034014111862461505
+    },
+    {
+      "molecule_id": "no_doublet_stretch_2p50__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.04228916599464583
+    },
+    {
+      "molecule_id": "no_doublet_stretch_2p50__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.04124889460831582
+    },
+    {
+      "molecule_id": "no_doublet_stretch_2p50__pbe_def2-svp_grid3",
+      "energy_spread_hartree": 0.03769910960747325
+    },
+    {
+      "molecule_id": "no_doublet_stretch_2p50__pbe_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.8427347723963123
+    },
+    {
+      "molecule_id": "no_doublet_stretch_2p50__r2scan_def2-svp_grid3",
+      "energy_spread_hartree": 0.04540480068862962
+    },
+    {
+      "molecule_id": "no_doublet_stretch_2p50__r2scan_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.042004531206544016
+    },
+    {
+      "molecule_id": "no_doublet_stretch_2p80__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.0004759417065258731
+    },
+    {
+      "molecule_id": "no_doublet_stretch_2p80__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.8823207824349595
+    },
+    {
+      "molecule_id": "no_doublet_stretch_2p80__lda_def2-svp_grid3",
+      "energy_spread_hartree": 0.00024405115641457087
+    },
+    {
+      "molecule_id": "no_doublet_stretch_2p80__lda_def2-tzvp_grid3",
+      "energy_spread_hartree": 1.0511813972712787
+    },
+    {
+      "molecule_id": "no_doublet_stretch_2p80__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.21846551140220072
+    },
+    {
+      "molecule_id": "no_doublet_stretch_2p80__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.041568605081067744
+    },
+    {
+      "molecule_id": "no_doublet_stretch_2p80__pbe_def2-svp_grid3",
+      "energy_spread_hartree": 0.0007173689097612623
+    },
+    {
+      "molecule_id": "no_doublet_stretch_2p80__pbe_def2-tzvp_grid3",
+      "energy_spread_hartree": 1.0485334739263976
+    },
+    {
+      "molecule_id": "no_doublet_stretch_2p80__r2scan_def2-svp_grid3",
+      "energy_spread_hartree": 0.06990650793545683
+    },
+    {
+      "molecule_id": "no_doublet_stretch_2p80__r2scan_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.9069888591006361
+    },
+    {
+      "molecule_id": "no_doublet_stretch_3p10__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.04098053783050659
+    },
+    {
+      "molecule_id": "no_doublet_stretch_3p10__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.8981768437483311
+    },
+    {
+      "molecule_id": "no_doublet_stretch_3p10__lda_def2-svp_grid3",
+      "energy_spread_hartree": 1.3204021196461042
+    },
+    {
+      "molecule_id": "no_doublet_stretch_3p10__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 1.554673701775755e-05
+    },
+    {
+      "molecule_id": "no_doublet_stretch_3p10__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.041556038696825226
+    },
+    {
+      "molecule_id": "no_doublet_stretch_3p10__pbe_def2-svp_grid3",
+      "energy_spread_hartree": 0.06800377486189291
+    },
+    {
+      "molecule_id": "no_doublet_stretch_3p10__pbe_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.8984958560333496
+    },
+    {
+      "molecule_id": "no_doublet_stretch_3p10__r2scan_def2-svp_grid3",
+      "energy_spread_hartree": 0.07071199058759703
+    },
+    {
+      "molecule_id": "no_doublet_stretch_3p40__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.9934947728797283
+    },
+    {
+      "molecule_id": "no_doublet_stretch_3p40__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.06391238664511434
+    },
+    {
+      "molecule_id": "no_doublet_stretch_3p40__lda_def2-svp_grid3",
+      "energy_spread_hartree": 1.340927255651053
+    },
+    {
+      "molecule_id": "no_doublet_stretch_3p40__lda_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.07352078138293905
+    },
+    {
+      "molecule_id": "no_doublet_stretch_3p40__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 1.2589600664395562
+    },
+    {
+      "molecule_id": "no_doublet_stretch_3p40__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 1.07576892098254
+    },
+    {
+      "molecule_id": "no_doublet_stretch_3p40__pbe_def2-svp_grid3",
+      "energy_spread_hartree": 1.6090429341548145
+    },
+    {
+      "molecule_id": "no_doublet_stretch_3p40__pbe_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.06553812728850517
+    },
+    {
+      "molecule_id": "no_doublet_stretch_3p40__r2scan_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.06604040232784314
+    },
+    {
+      "molecule_id": "no_doublet_stretch_3p70__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 1.6529801791891146
+    },
+    {
+      "molecule_id": "no_doublet_stretch_3p70__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.12651589804571017
+    },
+    {
+      "molecule_id": "no_doublet_stretch_3p70__lda_def2-svp_grid3",
+      "energy_spread_hartree": 1.0841192710572045
+    },
+    {
+      "molecule_id": "no_doublet_stretch_3p70__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 1.5806420936650625
+    },
+    {
+      "molecule_id": "no_doublet_stretch_3p70__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 1.116351363760458
+    },
+    {
+      "molecule_id": "no_doublet_stretch_3p70__pbe_def2-svp_grid3",
+      "energy_spread_hartree": 1.6478845537713767
+    },
+    {
+      "molecule_id": "no_doublet_stretch_3p70__pbe_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.03937416080120215
+    },
+    {
+      "molecule_id": "no_doublet_stretch_3p70__r2scan_def2-svp_grid3",
+      "energy_spread_hartree": 1.5908587809610708
+    },
+    {
+      "molecule_id": "no_doublet_stretch_4p00__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 1.6218690474856174
+    },
+    {
+      "molecule_id": "no_doublet_stretch_4p00__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.02575537467413369
+    },
+    {
+      "molecule_id": "no_doublet_stretch_4p00__lda_def2-svp_grid3",
+      "energy_spread_hartree": 1.7259030663467456
+    },
+    {
+      "molecule_id": "no_doublet_stretch_4p00__lda_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.07326250559520986
+    },
+    {
+      "molecule_id": "no_doublet_stretch_4p00__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 1.646382893050955
+    },
+    {
+      "molecule_id": "no_doublet_stretch_4p00__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.06929135295203537
+    },
+    {
+      "molecule_id": "no_doublet_stretch_4p00__pbe_def2-svp_grid3",
+      "energy_spread_hartree": 1.6909251125232032
+    },
+    {
+      "molecule_id": "no_doublet_stretch_4p00__pbe_def2-tzvp_grid3",
+      "energy_spread_hartree": 3.3421024653534914e-05
+    },
+    {
+      "molecule_id": "no_doublet_stretch_4p00__r2scan_def2-svp_grid3",
+      "energy_spread_hartree": 1.6988758522944494
+    },
+    {
+      "molecule_id": "no_doublet_stretch_4p00__r2scan_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.0662173698145807
+    },
+    {
+      "molecule_id": "o2_triplet_stretch_2p20__lda_def2-svp_grid3",
+      "energy_spread_hartree": 0.018695824983439024
+    },
+    {
+      "molecule_id": "o2_triplet_stretch_2p20__lda_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.01798527431495245
+    },
+    {
+      "molecule_id": "o2_triplet_stretch_2p20__pbe_def2-svp_grid3",
+      "energy_spread_hartree": 0.02961710381751459
+    },
+    {
+      "molecule_id": "o2_triplet_stretch_2p20__pbe_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.029567655002267657
+    },
+    {
+      "molecule_id": "o2_triplet_stretch_2p20__r2scan_def2-svp_grid3",
+      "energy_spread_hartree": 0.05852006401750032
+    },
+    {
+      "molecule_id": "o2_triplet_stretch_2p50__lda_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.031611756923268786
+    },
+    {
+      "molecule_id": "o2_triplet_stretch_2p50__pbe_def2-svp_grid3",
+      "energy_spread_hartree": 0.04289228589806271
+    },
+    {
+      "molecule_id": "o2_triplet_stretch_2p50__pbe_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.04254055141731783
+    },
+    {
+      "molecule_id": "o2_triplet_stretch_2p50__r2scan_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.07293747501208259
+    },
+    {
+      "molecule_id": "o2_triplet_stretch_2p80__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.16203557243454725
+    },
+    {
+      "molecule_id": "o2_triplet_stretch_2p80__pbe_def2-svp_grid3",
+      "energy_spread_hartree": 0.0705247956906021
+    },
+    {
+      "molecule_id": "o2_triplet_stretch_2p80__pbe_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.07027238206589459
+    },
+    {
+      "molecule_id": "o2_triplet_stretch_3p10__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.17241436173540592
+    },
+    {
+      "molecule_id": "o2_triplet_stretch_3p10__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.168533844047829
+    },
+    {
+      "molecule_id": "o2_triplet_stretch_3p10__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.20384114985296264
+    },
+    {
+      "molecule_id": "o2_triplet_stretch_3p10__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.200514165232903
+    },
+    {
+      "molecule_id": "o2_triplet_stretch_3p10__pbe_def2-svp_grid3",
+      "energy_spread_hartree": 0.07677582156136964
+    },
+    {
+      "molecule_id": "o2_triplet_stretch_3p10__pbe_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.07655618649584994
+    },
+    {
+      "molecule_id": "o2_triplet_stretch_3p10__r2scan_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.13527892480203718
+    },
+    {
+      "molecule_id": "o2_triplet_stretch_3p40__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.17852780510867206
+    },
+    {
+      "molecule_id": "o2_triplet_stretch_3p40__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.17510189173128765
+    },
+    {
+      "molecule_id": "o2_triplet_stretch_3p40__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.2106472560896293
+    },
+    {
+      "molecule_id": "o2_triplet_stretch_3p40__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.20776739542526457
+    },
+    {
+      "molecule_id": "o2_triplet_stretch_3p40__pbe_def2-svp_grid3",
+      "energy_spread_hartree": 0.07993783091234263
+    },
+    {
+      "molecule_id": "o2_triplet_stretch_3p40__pbe_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.0799586194105757
+    },
+    {
+      "molecule_id": "o2_triplet_stretch_3p40__r2scan_def2-svp_grid3",
+      "energy_spread_hartree": 0.13900688661900062
+    },
+    {
+      "molecule_id": "o2_triplet_stretch_3p40__r2scan_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.13889760078572522
+    },
+    {
+      "molecule_id": "o2_triplet_stretch_3p70__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.18215786220713426
+    },
+    {
+      "molecule_id": "o2_triplet_stretch_3p70__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.17939723601421065
+    },
+    {
+      "molecule_id": "o2_triplet_stretch_3p70__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.21483794534123035
+    },
+    {
+      "molecule_id": "o2_triplet_stretch_3p70__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.212610853907222
+    },
+    {
+      "molecule_id": "o2_triplet_stretch_3p70__pbe_def2-svp_grid3",
+      "energy_spread_hartree": 0.08130117999812114
+    },
+    {
+      "molecule_id": "o2_triplet_stretch_3p70__pbe_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.08178787371400631
+    },
+    {
+      "molecule_id": "o2_triplet_stretch_3p70__r2scan_def2-svp_grid3",
+      "energy_spread_hartree": 0.14039923567281676
+    },
+    {
+      "molecule_id": "o2_triplet_stretch_3p70__r2scan_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.14076151942535375
+    },
+    {
+      "molecule_id": "o2_triplet_stretch_4p00__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.1844883045450274
+    },
+    {
+      "molecule_id": "o2_triplet_stretch_4p00__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.18234791530829852
+    },
+    {
+      "molecule_id": "o2_triplet_stretch_4p00__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.2176310023548922
+    },
+    {
+      "molecule_id": "o2_triplet_stretch_4p00__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.2160166943063757
+    },
+    {
+      "molecule_id": "o2_triplet_stretch_4p00__pbe_def2-svp_grid3",
+      "energy_spread_hartree": 0.0817834729729725
+    },
+    {
+      "molecule_id": "o2_triplet_stretch_4p00__pbe_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.08275990198356453
+    },
+    {
+      "molecule_id": "o2_triplet_stretch_4p00__r2scan_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.14171273568507559
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_1p90__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.016486703882563347
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_1p90__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.015585286903700535
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_1p90__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.021236549773163915
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_1p90__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.02027021744785884
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_1p90__r2scan_def2-svp_grid3",
+      "energy_spread_hartree": 0.017048185425267093
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_1p90__r2scan_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.016195179560639872
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_2p20__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.03748092849075135
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_2p20__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.03594063720170482
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_2p20__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.04668734368186733
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_2p20__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.04510768275932264
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_2p20__r2scan_def2-svp_grid3",
+      "energy_spread_hartree": 0.036923584670802256
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_2p20__r2scan_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.03564493140501668
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_2p50__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.007445666423024022
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_2p50__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.008849027171038415
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_2p50__lda_def2-svp_grid3",
+      "energy_spread_hartree": 0.008551021537499537
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_2p50__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.07049256986225316
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_2p50__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.06826626277253922
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_2p50__pbe_def2-svp_grid3",
+      "energy_spread_hartree": 0.02377637175327152
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_2p50__pbe_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.011270667671141155
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_2p80__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.0029244451956316198
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_2p80__lda_def2-svp_grid3",
+      "energy_spread_hartree": 0.003438246110107457
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_2p80__lda_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.0048848393343234875
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_2p80__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.08962431248203018
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_2p80__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.00300097515997777
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_2p80__pbe_def2-svp_grid3",
+      "energy_spread_hartree": 0.004064976776945173
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_2p80__pbe_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.005311619007827062
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_2p80__r2scan_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.02211352879002959
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_3p10__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.0010559993691856562
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_3p10__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.0016622480753198943
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_3p10__lda_def2-svp_grid3",
+      "energy_spread_hartree": 0.001216349621145696
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_3p10__lda_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.0020791148849781393
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_3p10__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.000786906770429141
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_3p10__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.2913669138474404
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_3p10__pbe_def2-svp_grid3",
+      "energy_spread_hartree": 0.001620356844441062
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_3p10__pbe_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.28181523575979384
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_3p10__r2scan_def2-svp_grid3",
+      "energy_spread_hartree": 0.0011970039475528438
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_3p10__r2scan_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.28526173102768837
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_3p40__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.3455280705595669
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_3p40__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.29664974560135704
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_3p40__lda_def2-svp_grid3",
+      "energy_spread_hartree": 0.3577908284237168
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_3p40__lda_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.2988731240231317
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_3p40__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.34905466084215675
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_3p40__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.30550003979321616
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_3p40__pbe_def2-svp_grid3",
+      "energy_spread_hartree": 0.3459453483371817
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_3p40__pbe_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.29513728432037567
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_3p40__r2scan_def2-svp_grid3",
+      "energy_spread_hartree": 0.34467744398730815
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_3p40__r2scan_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.3006888633276219
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_3p70__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.3580842032665714
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_3p70__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.3103152181644191
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_3p70__lda_def2-svp_grid3",
+      "energy_spread_hartree": 0.3683852646761494
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_3p70__lda_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.3112031135384399
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_3p70__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.36356450029487064
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_3p70__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.3186444802310291
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_3p70__pbe_def2-svp_grid3",
+      "energy_spread_hartree": 0.3569913961919866
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_3p70__pbe_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.3078298324419535
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_3p70__r2scan_def2-svp_grid3",
+      "energy_spread_hartree": 0.35477501302318615
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_3p70__r2scan_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.3136284339891091
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_4p00__b3lyp_def2-svp_grid3",
+      "energy_spread_hartree": 0.37305167752094803
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_4p00__b3lyp_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.3221944911238097
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_4p00__lda_def2-svp_grid3",
+      "energy_spread_hartree": 0.3788223322856936
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_4p00__lda_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.32207927568347827
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_4p00__pbe0_def2-svp_grid3",
+      "energy_spread_hartree": 0.3751148412601992
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_4p00__pbe0_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.33054436350263927
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_4p00__pbe_def2-svp_grid3",
+      "energy_spread_hartree": 0.37313460839835955
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_4p00__pbe_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.31945546527114743
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_4p00__r2scan_def2-svp_grid3",
+      "energy_spread_hartree": 0.3628535775001325
+    },
+    {
+      "molecule_id": "oh_doublet_stretch_4p00__r2scan_def2-tzvp_grid3",
+      "energy_spread_hartree": 0.3252959361274037
+    }
+  ]
+}
