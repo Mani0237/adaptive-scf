@@ -1,0 +1,347 @@
+{
+  "policy_summary": [
+    {
+      "policy": "default",
+      "label": "Default",
+      "runs": 3300,
+      "converged": 2663,
+      "failures": 637,
+      "convergence_rate": 0.806969696969697,
+      "median_wall_seconds": 3.2045398727059364,
+      "mean_wall_seconds": 6.708753569038323,
+      "median_cycles": 9.0,
+      "mean_cycles": 11.560270371761172,
+      "newton_invocations": 0
+    },
+    {
+      "policy": "newton",
+      "label": "Always Newton",
+      "runs": 3300,
+      "converged": 3278,
+      "failures": 22,
+      "convergence_rate": 0.9933333333333333,
+      "median_wall_seconds": 5.326763214543462,
+      "mean_wall_seconds": 19.57692225219171,
+      "median_cycles": 4.0,
+      "mean_cycles": 5.902379499694936,
+      "newton_invocations": 3300
+    },
+    {
+      "policy": "adaptive_ml",
+      "label": "Adaptive ML",
+      "runs": 3300,
+      "converged": 3288,
+      "failures": 12,
+      "convergence_rate": 0.9963636363636363,
+      "median_wall_seconds": 3.915949090849608,
+      "mean_wall_seconds": 13.676605043448069,
+      "median_cycles": 10.0,
+      "mean_cycles": 11.840632603406325,
+      "newton_invocations": 770
+    },
+    {
+      "policy": "physics_rule",
+      "label": "Physics rule",
+      "runs": 3300,
+      "converged": 3288,
+      "failures": 12,
+      "convergence_rate": 0.9963636363636363,
+      "median_wall_seconds": 4.259951168656698,
+      "mean_wall_seconds": 16.58262932863297,
+      "median_cycles": 10.0,
+      "mean_cycles": 15.735097323600973,
+      "newton_invocations": 879
+    },
+    {
+      "policy": "cascade",
+      "label": "Cascade",
+      "runs": 3300,
+      "converged": 3291,
+      "failures": 9,
+      "convergence_rate": 0.9972727272727273,
+      "median_wall_seconds": 5.568121330000395,
+      "mean_wall_seconds": 30.397836991525143,
+      "median_cycles": 10.0,
+      "mean_cycles": 27.603160133697966,
+      "newton_invocations": 1070
+    }
+  ],
+  "policy_decisions": [
+    {
+      "policy": "adaptive_ml",
+      "decision": "default",
+      "count": 2474
+    },
+    {
+      "policy": "adaptive_ml",
+      "decision": "newton",
+      "count": 742
+    },
+    {
+      "policy": "adaptive_ml",
+      "decision": "default_finished_before_decision",
+      "count": 56
+    },
+    {
+      "policy": "adaptive_ml",
+      "decision": "late_newton",
+      "count": 28
+    },
+    {
+      "policy": "physics_rule",
+      "decision": "default",
+      "count": 2356
+    },
+    {
+      "policy": "physics_rule",
+      "decision": "newton",
+      "count": 533
+    },
+    {
+      "policy": "physics_rule",
+      "decision": "default_then_newton",
+      "count": 222
+    },
+    {
+      "policy": "physics_rule",
+      "decision": "level_shift_then_newton",
+      "count": 74
+    },
+    {
+      "policy": "physics_rule",
+      "decision": "default_finished_before_decision",
+      "count": 56
+    },
+    {
+      "policy": "physics_rule",
+      "decision": "ediis_then_newton",
+      "count": 50
+    },
+    {
+      "policy": "physics_rule",
+      "decision": "level_shift",
+      "count": 9
+    },
+    {
+      "policy": "cascade",
+      "decision": "default",
+      "count": 2052
+    },
+    {
+      "policy": "cascade",
+      "decision": "newton",
+      "count": 1070
+    },
+    {
+      "policy": "cascade",
+      "decision": "adiis",
+      "count": 178
+    }
+  ],
+  "failure_overlap": [
+    {
+      "policy_a": "default",
+      "policy_b": "default",
+      "overlap_failures": 637,
+      "union_failures": 637,
+      "jaccard": 1.0
+    },
+    {
+      "policy_a": "default",
+      "policy_b": "newton",
+      "overlap_failures": 21,
+      "union_failures": 638,
+      "jaccard": 0.032915360501567396
+    },
+    {
+      "policy_a": "default",
+      "policy_b": "adaptive_ml",
+      "overlap_failures": 11,
+      "union_failures": 638,
+      "jaccard": 0.017241379310344827
+    },
+    {
+      "policy_a": "default",
+      "policy_b": "physics_rule",
+      "overlap_failures": 11,
+      "union_failures": 638,
+      "jaccard": 0.017241379310344827
+    },
+    {
+      "policy_a": "default",
+      "policy_b": "cascade",
+      "overlap_failures": 9,
+      "union_failures": 637,
+      "jaccard": 0.0141287284144427
+    },
+    {
+      "policy_a": "newton",
+      "policy_b": "default",
+      "overlap_failures": 21,
+      "union_failures": 638,
+      "jaccard": 0.032915360501567396
+    },
+    {
+      "policy_a": "newton",
+      "policy_b": "newton",
+      "overlap_failures": 22,
+      "union_failures": 22,
+      "jaccard": 1.0
+    },
+    {
+      "policy_a": "newton",
+      "policy_b": "adaptive_ml",
+      "overlap_failures": 6,
+      "union_failures": 28,
+      "jaccard": 0.21428571428571427
+    },
+    {
+      "policy_a": "newton",
+      "policy_b": "physics_rule",
+      "overlap_failures": 4,
+      "union_failures": 30,
+      "jaccard": 0.13333333333333333
+    },
+    {
+      "policy_a": "newton",
+      "policy_b": "cascade",
+      "overlap_failures": 3,
+      "union_failures": 28,
+      "jaccard": 0.10714285714285714
+    },
+    {
+      "policy_a": "adaptive_ml",
+      "policy_b": "default",
+      "overlap_failures": 11,
+      "union_failures": 638,
+      "jaccard": 0.017241379310344827
+    },
+    {
+      "policy_a": "adaptive_ml",
+      "policy_b": "newton",
+      "overlap_failures": 6,
+      "union_failures": 28,
+      "jaccard": 0.21428571428571427
+    },
+    {
+      "policy_a": "adaptive_ml",
+      "policy_b": "adaptive_ml",
+      "overlap_failures": 12,
+      "union_failures": 12,
+      "jaccard": 1.0
+    },
+    {
+      "policy_a": "adaptive_ml",
+      "policy_b": "physics_rule",
+      "overlap_failures": 2,
+      "union_failures": 22,
+      "jaccard": 0.09090909090909091
+    },
+    {
+      "policy_a": "adaptive_ml",
+      "policy_b": "cascade",
+      "overlap_failures": 3,
+      "union_failures": 18,
+      "jaccard": 0.16666666666666666
+    },
+    {
+      "policy_a": "physics_rule",
+      "policy_b": "default",
+      "overlap_failures": 11,
+      "union_failures": 638,
+      "jaccard": 0.017241379310344827
+    },
+    {
+      "policy_a": "physics_rule",
+      "policy_b": "newton",
+      "overlap_failures": 4,
+      "union_failures": 30,
+      "jaccard": 0.13333333333333333
+    },
+    {
+      "policy_a": "physics_rule",
+      "policy_b": "adaptive_ml",
+      "overlap_failures": 2,
+      "union_failures": 22,
+      "jaccard": 0.09090909090909091
+    },
+    {
+      "policy_a": "physics_rule",
+      "policy_b": "physics_rule",
+      "overlap_failures": 12,
+      "union_failures": 12,
+      "jaccard": 1.0
+    },
+    {
+      "policy_a": "physics_rule",
+      "policy_b": "cascade",
+      "overlap_failures": 5,
+      "union_failures": 16,
+      "jaccard": 0.3125
+    },
+    {
+      "policy_a": "cascade",
+      "policy_b": "default",
+      "overlap_failures": 9,
+      "union_failures": 637,
+      "jaccard": 0.0141287284144427
+    },
+    {
+      "policy_a": "cascade",
+      "policy_b": "newton",
+      "overlap_failures": 3,
+      "union_failures": 28,
+      "jaccard": 0.10714285714285714
+    },
+    {
+      "policy_a": "cascade",
+      "policy_b": "adaptive_ml",
+      "overlap_failures": 3,
+      "union_failures": 18,
+      "jaccard": 0.16666666666666666
+    },
+    {
+      "policy_a": "cascade",
+      "policy_b": "physics_rule",
+      "overlap_failures": 5,
+      "union_failures": 16,
+      "jaccard": 0.3125
+    },
+    {
+      "policy_a": "cascade",
+      "policy_b": "cascade",
+      "overlap_failures": 9,
+      "union_failures": 9,
+      "jaccard": 1.0
+    }
+  ],
+  "cascade_summary": {
+    "final_stage": {
+      "default": 2052,
+      "newton": 1070,
+      "adiis": 178
+    },
+    "reached_stage": {
+      "default": 3300,
+      "ediis": 1248,
+      "adiis": 1248,
+      "newton": 1070
+    },
+    "stage_success": {
+      "default": 2052,
+      "newton": 1061,
+      "adiis": 178
+    },
+    "stage_fail": {
+      "default": 1248,
+      "ediis": 1248,
+      "adiis": 1070,
+      "newton": 9
+    },
+    "n_stages_used": {
+      "1": 2052,
+      "4": 1070,
+      "3": 178
+    }
+  }
+}

@@ -1,0 +1,15 @@
+policy,decision,count
+adaptive_ml,default,2474
+adaptive_ml,newton,742
+adaptive_ml,default_finished_before_decision,56
+adaptive_ml,late_newton,28
+physics_rule,default,2356
+physics_rule,newton,533
+physics_rule,default_then_newton,222
+physics_rule,level_shift_then_newton,74
+physics_rule,default_finished_before_decision,56
+physics_rule,ediis_then_newton,50
+physics_rule,level_shift,9
+cascade,default,2052
+cascade,newton,1070
+cascade,adiis,178
