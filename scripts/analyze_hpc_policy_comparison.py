@@ -11,8 +11,6 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
-import matplotlib
-
 
 def _set_matplotlib_cache() -> None:
     root = Path(__file__).resolve().parents[1]
@@ -22,6 +20,8 @@ def _set_matplotlib_cache() -> None:
 
 
 _set_matplotlib_cache()
+import matplotlib  # noqa: E402
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
@@ -248,89 +248,212 @@ def save_figure(fig: plt.Figure, path: Path) -> None:
 
 def make_tradeoff_figure(policy_summary: list[dict[str, Any]], figure_dir: Path) -> None:
     rows = [row for row in policy_summary if row["policy"] in POLICY_ORDER]
-    fig, axes = plt.subplots(1, 2, figsize=(11.2, 4.8))
-    x = np.arange(len(rows))
+    fig, axes = plt.subplots(
+        1,
+        3,
+        figsize=(10.8, 4.4),
+        sharey=True,
+        gridspec_kw={"width_ratios": [1.15, 1.0, 1.0], "wspace": 0.12},
+    )
+    y = np.arange(len(rows))
     colors = [POLICY_COLORS[row["policy"]] for row in rows]
     labels = [row["label"] for row in rows]
 
-    rates = [100 * row["convergence_rate"] for row in rows]
-    axes[0].bar(x, rates, color=colors)
-    axes[0].set_xticks(x, labels, rotation=20, ha="right")
-    axes[0].set_ylim(75, 102.6)
-    axes[0].set_ylabel("Convergence rate (%)")
-    axes[0].set_title("Robustness", pad=18)
-    for i, row in enumerate(rows):
-        axes[0].text(
-            i,
-            rates[i] + 0.35,
-            f"{row['converged']}/{row['runs']}\n{rates[i]:.2f}%",
-            ha="center",
-            fontsize=7.2,
-        )
-
-    times = [row["median_wall_seconds"] for row in rows]
-    axes[1].bar(x, times, color=colors)
-    axes[1].set_xticks(x, labels, rotation=20, ha="right")
-    axes[1].set_ylabel("Median wall time (s)")
-    axes[1].set_title("Cost")
-    for i, row in enumerate(rows):
-        axes[1].text(
-            i,
-            times[i] + 0.12,
-            f"{times[i]:.2f}s\nN={row['newton_invocations']}",
-            ha="center",
-            fontsize=7.5,
-        )
-    fig.suptitle("Robustness--cost tradeoff across SCF policies", fontweight="bold")
+    panels = [
+        (
+            axes[0],
+            [row["failures"] for row in rows],
+            "Non-converged cases",
+            "log scale; lower is better",
+            (7, 750),
+            "log",
+            "{:.0f}",
+        ),
+        (
+            axes[1],
+            [row["median_wall_seconds"] for row in rows],
+            "Median wall time",
+            "seconds; lower is better",
+            (2.9, 5.9),
+            "linear",
+            "{:.2f}",
+        ),
+        (
+            axes[2],
+            [row["newton_invocations"] for row in rows],
+            "Newton invocations",
+            "out of 3,300 cases",
+            (-80, 3500),
+            "linear",
+            "{:.0f}",
+        ),
+    ]
+    for ax, values, title, subtitle, xlim, scale, fmt in panels:
+        ax.hlines(y, [xlim[0] if scale == "linear" else xlim[0]] * len(y), values, color="#cfd8dc", linewidth=2)
+        ax.scatter(values, y, s=95, color=colors, edgecolor="#263238", linewidth=0.7, zorder=3)
+        ax.set_title(f"{title}\n{subtitle}", fontsize=9.5, pad=10)
+        ax.set_xlim(*xlim)
+        ax.set_xscale(scale)
+        ax.grid(axis="x", color="#eceff1", linewidth=0.8)
+        for yi, value in zip(y, values):
+            if scale == "log":
+                xpos = value * 1.12
+            else:
+                xpos = value + (xlim[1] - xlim[0]) * 0.035
+            ax.text(xpos, yi, fmt.format(value), va="center", fontsize=8)
+    axes[0].set_yticks(y, labels)
+    axes[0].invert_yaxis()
+    axes[0].set_ylabel("SCF policy")
+    for ax in axes[1:]:
+        ax.tick_params(axis="y", left=False)
+    fig.suptitle("SCF policy robustness-cost tradeoff", fontweight="bold", y=1.03)
     save_figure(fig, figure_dir / "figure15_policy_tradeoff")
 
 
 def make_decision_figure(decision_table: list[dict[str, Any]], figure_dir: Path) -> None:
-    policy_rows = defaultdict(list)
+    raw = defaultdict(Counter)
     for row in decision_table:
-        policy_rows[row["policy"]].append(row)
+        raw[row["policy"]][row["decision"]] = row["count"]
+    grouped = {
+        "adaptive_ml": {
+            "No Newton": raw["adaptive_ml"]["default"]
+            + raw["adaptive_ml"]["default_finished_before_decision"],
+            "Early/direct Newton": raw["adaptive_ml"]["newton"],
+            "Delayed/fallback Newton": raw["adaptive_ml"]["late_newton"],
+            "Other non-Newton rescue": 0,
+        },
+        "physics_rule": {
+            "No Newton": raw["physics_rule"]["default"]
+            + raw["physics_rule"]["default_finished_before_decision"],
+            "Early/direct Newton": raw["physics_rule"]["newton"],
+            "Delayed/fallback Newton": raw["physics_rule"]["default_then_newton"]
+            + raw["physics_rule"]["level_shift_then_newton"]
+            + raw["physics_rule"]["ediis_then_newton"],
+            "Other non-Newton rescue": raw["physics_rule"]["level_shift"],
+        },
+        "cascade": {
+            "No Newton": raw["cascade"]["default"],
+            "Early/direct Newton": 0,
+            "Delayed/fallback Newton": raw["cascade"]["newton"],
+            "Other non-Newton rescue": raw["cascade"]["adiis"],
+        },
+    }
     policies = ["adaptive_ml", "physics_rule", "cascade"]
-    categories = sorted({row["decision"] for row in decision_table})
-    color_cycle = plt.cm.tab20(np.linspace(0, 1, len(categories)))
-    color_map = dict(zip(categories, color_cycle))
-    fig, ax = plt.subplots(figsize=(9.0, 4.8))
-    bottom = np.zeros(len(policies))
+    categories = [
+        "No Newton",
+        "Early/direct Newton",
+        "Delayed/fallback Newton",
+        "Other non-Newton rescue",
+    ]
+    colors = {
+        "No Newton": "#4c78a8",
+        "Early/direct Newton": "#2ca02c",
+        "Delayed/fallback Newton": "#f58518",
+        "Other non-Newton rescue": "#b279a2",
+    }
+    fig, ax = plt.subplots(figsize=(8.8, 4.2))
+    y = np.arange(len(policies))
+    left = np.zeros(len(policies))
     for category in categories:
         values = []
+        labels = []
         for policy in policies:
-            total = sum(row["count"] for row in policy_rows[policy])
-            count = sum(row["count"] for row in policy_rows[policy] if row["decision"] == category)
-            values.append(100 * count / total if total else 0.0)
-        ax.bar(
-            np.arange(len(policies)),
+            total = sum(grouped[policy].values())
+            count = grouped[policy][category]
+            values.append(100 * count / total)
+            labels.append(count)
+        bars = ax.barh(
+            y,
             values,
-            bottom=bottom,
+            left=left,
             label=category,
-            color=color_map[category],
+            color=colors[category],
+            edgecolor="white",
+            linewidth=0.7,
         )
-        bottom += values
-    ax.set_xticks(np.arange(len(policies)), [POLICY_LABELS[p] for p in policies])
-    ax.set_ylabel("Cases (%)")
-    ax.set_title("Controller action distribution")
-    ax.legend(bbox_to_anchor=(1.02, 1), loc="upper left", fontsize=7)
+        for i, (bar, value, count) in enumerate(zip(bars, values, labels)):
+            if value >= 4.0:
+                ax.text(
+                    left[i] + value / 2,
+                    bar.get_y() + bar.get_height() / 2,
+                    f"{count}\n{value:.1f}%",
+                    ha="center",
+                    va="center",
+                    color="white",
+                    fontsize=7.8,
+                )
+            elif value >= 0.8:
+                ax.text(
+                    left[i] + value + 0.8,
+                    bar.get_y() + bar.get_height() / 2,
+                    f"{count}",
+                    ha="left",
+                    va="center",
+                    fontsize=7.5,
+                )
+        left += values
+    ax.set_yticks(y, [POLICY_LABELS[p] for p in policies])
+    ax.invert_yaxis()
+    ax.set_xlim(0, 100)
+    ax.set_xlabel("Cases (%)")
+    ax.set_title("How each adaptive policy uses robust solvers", pad=12)
+    ax.legend(
+        loc="lower center",
+        bbox_to_anchor=(0.5, -0.32),
+        ncol=2,
+        frameon=False,
+        fontsize=8,
+    )
     save_figure(fig, figure_dir / "figure16_policy_decisions")
 
 
 def make_failure_overlap_figure(overlap_rows: list[dict[str, Any]], figure_dir: Path) -> None:
     lookup = {(row["policy_a"], row["policy_b"]): row for row in overlap_rows}
-    matrix = np.zeros((len(POLICY_ORDER), len(POLICY_ORDER)))
-    for i, a in enumerate(POLICY_ORDER):
-        for j, b in enumerate(POLICY_ORDER):
+    robust_policies = ["newton", "adaptive_ml", "physics_rule", "cascade"]
+    matrix = np.zeros((len(robust_policies), len(robust_policies)))
+    failure_counts = []
+    for i, a in enumerate(robust_policies):
+        failure_counts.append(lookup[(a, a)]["overlap_failures"])
+        for j, b in enumerate(robust_policies):
             matrix[i, j] = lookup[(a, b)]["overlap_failures"]
-    fig, ax = plt.subplots(figsize=(6.2, 5.2))
-    image = ax.imshow(matrix, cmap="magma")
-    ax.set_xticks(np.arange(len(POLICY_ORDER)), [POLICY_LABELS[p] for p in POLICY_ORDER], rotation=35, ha="right")
-    ax.set_yticks(np.arange(len(POLICY_ORDER)), [POLICY_LABELS[p] for p in POLICY_ORDER])
-    ax.set_title("Overlap of non-converged cases")
-    for i in range(len(POLICY_ORDER)):
-        for j in range(len(POLICY_ORDER)):
-            ax.text(j, i, str(int(matrix[i, j])), ha="center", va="center", color="white")
-    fig.colorbar(image, ax=ax, label="Shared failures")
+    fig, axes = plt.subplots(
+        1,
+        2,
+        figsize=(9.4, 4.4),
+        gridspec_kw={"width_ratios": [0.9, 1.15], "wspace": 0.35},
+    )
+    labels = [POLICY_LABELS[p] for p in robust_policies]
+    colors = [POLICY_COLORS[p] for p in robust_policies]
+    y = np.arange(len(robust_policies))
+    axes[0].barh(y, failure_counts, color=colors, edgecolor="white", linewidth=0.7)
+    axes[0].set_yticks(y, labels)
+    axes[0].invert_yaxis()
+    axes[0].set_xlabel("Non-converged cases")
+    axes[0].set_title("Failure count", pad=10)
+    axes[0].grid(axis="x", color="#eceff1", linewidth=0.8)
+    axes[0].set_xlim(0, max(failure_counts) * 1.35)
+    for yi, value in zip(y, failure_counts):
+        axes[0].text(value + 0.8, yi, str(value), va="center", fontsize=8)
+
+    image = axes[1].imshow(matrix, cmap="Blues", vmin=0, vmax=max(failure_counts))
+    axes[1].set_xticks(np.arange(len(robust_policies)), labels, rotation=35, ha="right")
+    axes[1].set_yticks(np.arange(len(robust_policies)), labels)
+    axes[1].set_title("Shared failed molecules", pad=10)
+    threshold = max(failure_counts) * 0.45
+    for i in range(len(robust_policies)):
+        for j in range(len(robust_policies)):
+            value = int(matrix[i, j])
+            axes[1].text(
+                j,
+                i,
+                str(value),
+                ha="center",
+                va="center",
+                color="white" if value > threshold else "#263238",
+                fontsize=8.5,
+            )
+    fig.colorbar(image, ax=axes[1], label="Shared failures", fraction=0.046, pad=0.04)
+    fig.suptitle("Failure overlap among robust SCF policies", fontweight="bold", y=1.02)
     save_figure(fig, figure_dir / "figure17_failure_overlap")
 
 
