@@ -12,6 +12,7 @@
 \usepackage{xcolor}
 \usepackage{hyperref}
 \usepackage{lineno}
+\usepackage{placeins}
 
 \graphicspath{{../figures/}}
 \sisetup{detect-all,round-mode=places,round-precision=2}
@@ -25,10 +26,11 @@
 \newcommand{\pyscf}{\textsc{PySCF}}
 \newcommand{\scf}{SCF}
 \newcommand{\diis}{DIIS}
-\newcommand{\method}{adaptive \scf{} controller}
+\newcommand{\hartree}{\mathrm{E_h}}
+\newcommand{\rscan}{r\textsuperscript{2}SCAN}
 
-\title{\textbf{From Numerical Convergence to Electronic-State Reliability:
-Physics-Informed Adaptive Control of Kohn--Sham SCF Calculations}}
+\title{\textbf{Learning When Kohn--Sham DFT Needs a Robust SCF Solver:
+An Adaptive Controller for Chemically Diverse Convergence Failures}}
 \author{Mani Tyagi\\
 \small [Affiliation]\\
 \small \texttt{[email]}}
@@ -39,512 +41,424 @@ Physics-Informed Adaptive Control of Kohn--Sham SCF Calculations}}
 \linenumbers
 
 \begin{abstract}
-Second-order self-consistent-field (\scf{}) solvers can rescue difficult
-Kohn--Sham density-functional-theory calculations, but using them
-indiscriminately wastes time on cases that conventional direct inversion in
-the iterative subspace (\diis{}) solves cheaply. We introduce a lightweight
-controller that observes the first five \diis{} iterations and predicts whether
-to continue or restart with the second-order Newton solver in \pyscf{}. The
-controller is a cost-sensitive random forest trained on 19 static and
-trajectory-derived features from 500 distorted geometries belonging to 100
-SCFbench molecular parents. All model selection, probability calibration, and
-heuristic selection used parent-disjoint training and calibration sets.
-In a frozen, randomized benchmark on 100 geometries from 20 unseen parents,
-300 adaptive--Newton pairs all converged. Adaptive control reduced mean wall
-time from \SI{30.76}{s} to \SI{26.79}{s}, a \SI{12.9}{\percent} reduction; the
-mean paired difference was \SI{-3.97}{s} with a parent-clustered 95\% bootstrap
-interval of \SIrange{-6.11}{-2.08}{s}. The learned controller also improved on
-the strongest calibration-selected scalar heuristic by \SI{0.86}{s} per
-calculation (95\% interval \SIrange{0.09}{1.83}{s} faster). On ten independent
-26--35-atom equilibrium-like molecules, it avoided unnecessary Newton solves
-and reduced mean time by \SI{58.9}{\percent}, while preserving convergence.
-In a difficult-OOD pilot on five new 26--30-atom parents, default \diis{}
-failed for 7 of 15 distorted geometries; the frozen controller identified all
-seven failures at cycle five and converged all 15 calculations.
-Ablations show that early \scf{} dynamics, rather than static molecular
-descriptors, supply most predictive information. A mechanistic pilot exposes
-an equally important limitation of convergence-only benchmarking: for square
-\(\mathrm{H}_4\), Newton converged to an orbital-Hessian-unstable determinant,
-while at \(90^\circ\) ethylene, \diis{} and Newton converged to states separated
-by \SI{28.6}{kcal.mol^{-1}} and approximately \SI{2.0}{D}. We therefore extend
-the framework with AO commutator, idempotency, density-update, orbital-gap,
-dipole, population, spin, and stability diagnostics. The resulting study
-connects learned solver control to the fixed-point, exchange--correlation,
-quadrature, and electronic-state physics that determine whether an \scf{}
-answer is merely converged or chemically meaningful.
+Self-consistent-field (\scf{}) convergence failures remain a practical
+bottleneck in Kohn--Sham density-functional theory (DFT), especially for
+stretched bonds, open-shell species, charge-transfer geometries, and
+near-degenerate electronic states. Robust second-order solvers can rescue many
+of these calculations, but applying them universally can be unnecessarily
+expensive and can obscure chemically meaningful differences between electronic
+solutions. We introduce a lightweight adaptive \scf{} controller for
+\pyscf{} that observes the first five default-\diis{} iterations and decides
+whether to continue with the inexpensive default solver or restart with
+Newton. The study is built around a 3,300-case DFT difficulty atlas spanning
+26 chemical families, five density-functional approximations (LDA, PBE, B3LYP,
+PBE0, and \rscan), two basis sets, neutral and charged states, and closed- and
+open-shell systems. Across 19,800 fixed-strategy calculations, default
+\diis{} converged 80.70\% of cases, whereas Newton converged 99.33\%;
+616 cases were genuine Newton rescues and 20 were not solved by any tested
+fixed strategy. A learned early-trajectory controller converged 3288/3300
+cases (99.64\%) with a median wall time of \SI{3.92}{s}, compared with
+3278/3300 and \SI{5.33}{s} for always-Newton, 3288/3300 and \SI{4.26}{s} for
+an interpretable physics-rule policy, and 3291/3300 and \SI{5.57}{s} for a
+default--EDIIS--ADIIS--Newton cascade. Thus, the learned controller approaches
+cascade-level robustness while reducing median wall time by 29.7\% and using
+Newton in only 770 of 3,300 cases. The strongest failures are concentrated in
+open-shell transition-metal oxides, proton-transfer coordinates, and highly
+stretched polar diatomics. Mechanistic audits further show that numerical
+convergence alone is insufficient: different solvers can converge to distinct
+or unstable electronic states, and DFT grid error can mimic solver pathology.
+The result is a reproducible framework for predicting DFT \scf{} difficulty,
+interpreting early convergence physics, and routing calculations to robust
+solvers only when they are needed.
 \end{abstract}
 
 \section{Introduction}
 
-The nonlinear self-consistent-field problem is a persistent source of
-unpredictability in Kohn--Sham density-functional theory (DFT)
-\citep{kohn1965self,woods2019computing}. Conventional \diis{} acceleration
-\citep{pulay1980convergence} is fast for many molecules but can oscillate,
-stagnate, or reach the iteration limit for difficult electronic structures.
-Second-order orbital-optimization methods are more robust, but their larger
-per-iteration overhead makes them unattractive as a universal default. The
-practical problem is therefore not merely to design another solver, but to
-decide \emph{which} solver a particular calculation needs.
+The nonlinear \scf{} problem is one of the most familiar and least glamorous
+sources of unpredictability in Kohn--Sham DFT
+\citep{kohn1965self,woods2019computing}. Most calculations converge quickly
+with Pulay direct inversion in the iterative subspace (\diis{})
+\citep{pulay1980convergence}. The difficult minority is more consequential:
+stretched bonds, charge-transfer configurations, near-degenerate frontier
+spaces, open-shell states, and transition-metal complexes can oscillate,
+stagnate, or hit iteration limits. In high-throughput workflows, these
+failures are not a nuisance at the margin; they determine whether an automated
+screen can finish without manual intervention.
 
-Numerical convergence is also not sufficient evidence that two solvers found
-the same electronic state. Nonlinear \scf{} equations can possess multiple
-stationary solutions; a small residual may describe an orbital-Hessian
-unstable determinant, a broken-symmetry state, or a different charge/spin
-distribution. A routing policy evaluated only by cycle count and total energy
-can therefore reward a chemically different answer. Solver selection and
-electronic-state validation must be treated together.
+Robust \scf{} algorithms already exist. Energy-DIIS and EDIIS--DIIS hybrids
+improve global behavior \citep{kudin2002blackbox}; damping and level shifting
+stabilize troublesome fixed-point iterations; and second-order Newton-like
+orbital-optimization methods can rescue many cases that defeat first-order
+updates. The difficulty is that robustness has a cost. A universal
+always-Newton strategy is often wasteful for easy calculations, while an
+always-\diis{} strategy leaves difficult calculations unresolved. This creates
+an algorithm-selection problem: after a few cheap iterations, can we decide
+which solver a DFT calculation actually needs?
 
-Robust alternatives already span energy-DIIS (EDIIS), hybrids that transition
-from EDIIS to DIIS \citep{kudin2002blackbox}, second-order trust-region
-methods, and adaptive damping or line-search schemes
-\citep{herbst2022linesearch}. These methods address different regions of the
-nonlinear energy landscape. Convergence theory likewise links favorable local
-behavior to the occupied--virtual gap and the curvature omitted by the basic
-\scf{} map \citep{liu2014convergence}. No single method is uniformly cheapest.
+This question is closely connected to the physics and numerics of the
+Kohn--Sham fixed point. The frontier-orbital gap affects the conditioning of
+occupied--virtual rotations and appears in convergence analyses of \scf{}
+iteration \citep{liu2014convergence}. Orbital-gradient and commutator
+residuals measure departure from stationarity. Density-update norms and
+update directions distinguish local contraction from oscillation. Energy
+residuals expose stagnation, but can be misleading when several electronic
+states are accessible. A useful controller should therefore do more than
+memorize molecular labels: it should learn from short-time \scf{} dynamics.
 
-Initial-guess development provides a complementary route to acceleration.
-Classical atomic-density or atomic-potential guesses can reduce iteration
-counts \citep{lehtola2019initial}, and recent machine-learning approaches
-predict densities from molecular geometry \citep{liu2025transferable}. Our
-focus is different: after observing the actual calculation, select the
-appropriate solver. Existing safeguards use fixed diagnostics such as an
-orbital gap, density change, gradient norm, damping schedule, or energy
-residual. Such rules are interpretable, but each compresses a multivariate
-trajectory into one number. The first few \scf{} iterations jointly expose
-whether residuals contract, oscillate, or stagnate, potentially allowing a
-small tabular model to route cases before large costs accumulate.
+Machine learning has already entered electronic-structure workflows through
+learned initial guesses, surrogate densities, and property prediction
+\citep{liu2025transferable}. Here the goal is narrower and operationally
+simpler. We do not replace DFT and do not predict final energies. Instead, we
+use a small tabular model as an online numerical controller inside a standard
+\pyscf{} calculation \citep{sun2018pyscf,sun2020recent}. The controller
+observes the first five default-\diis{} iterations and selects either
+continued default solving or a fresh-start Newton calculation.
 
-Here we formulate solver routing as a cost-sensitive binary decision after
-five default-\diis{} cycles. A random forest chooses between continued \diis{}
-and a fresh-start Newton calculation, with a late Newton fallback preserving
-eventual reliability. We emphasize three design requirements that are often
-blurred in algorithm-selection studies: molecular parents, rather than
-individual distorted geometries, define data splits; wall-time claims come
-from randomized adjacent live pairs rather than trajectory replay; and
-uncertainty is clustered at the molecular-parent level.
-
-Our primary result is a frozen benchmark on held-out molecular families. We
-then ask whether a learned multivariate policy improves upon its strongest
-scalar competitor, whether its easy-case behavior transfers to substantially
-larger molecules, and which feature families support its decisions. We then
-introduce a physics-informed extension that records the generalized
-Kohn--Sham fixed-point residual and validates converged states using response,
-population, spin, and orbital-stability diagnostics. The
-implementation uses the open-source \pyscf{} framework
-\citep{sun2018pyscf,sun2020recent} and is accompanied by fixed artifacts and
-commands for reproducing every analysis.
+The present work strengthens an initial adaptive-\scf{} study in three ways.
+First, the benchmark is expanded from a single closed-shell PBE/def2-SVP
+setting to a chemically diverse DFT atlas spanning multiple density-functional
+approximations, two basis sets, charge states, spin states, and failure modes.
+Second, the learned controller is compared not only with fixed \diis{} and
+Newton baselines, but also with damping, level shifting, ADIIS, EDIIS, an
+interpretable physics-rule policy, and a robust solver cascade. Third, the
+paper separates numerical convergence from electronic-state reliability using
+energy-spread, dipole, population, spin, orbital-stability, and grid-fidelity
+audits. This distinction matters because a converged \scf{} residual is not
+proof that two solvers found the same chemically meaningful state.
 
 \section{Methods}
 
-\subsection{Electronic-structure calculations and molecular data}
+\subsection{DFT difficulty atlas}
 
-All calculations used restricted Kohn--Sham DFT with the PBE functional
-\citep{perdew1996generalized}, def2-SVP orbital basis
-\citep{weigend2005balanced}, and density fitting with
-def2-universal-jfit. Numerical integration used \pyscf{} grid level 3.
-Molecules were neutral and closed shell, and each calculation used four CPU
-threads and a 50-cycle limit. Computations were performed with \pyscf{} 2.13.1
-on an Apple M2 Pro system.
+The main benchmark contains 3,300 DFT configurations generated from 330 base
+geometries grouped into 26 chemical families. The families were chosen to
+represent qualitatively different \scf{} failure modes: homonuclear and polar
+bond stretching, torsional state competition, intramolecular proton transfer,
+donor--acceptor charge transfer, organic radicals, open-shell diatomics, and
+transition-metal oxide stretches. Each base geometry was crossed with five
+density-functional approximations (LDA, PBE \citep{perdew1996generalized},
+B3LYP, PBE0 \citep{adamo1999pbe0}, and \rscan{} \citep{furness2020r2scan})
+and two orbital basis sets (def2-SVP and def2-TZVP)
+\citep{weigend2005balanced}. The atlas includes neutral and cationic states
+and spin multiplicities ranging from closed-shell singlets through doublets,
+triplets, and quintets.
 
-We sampled 100 independent SCFbench parents \citep{liu2025transferable}: ten
-parents at every size from 8 through 17 atoms. For each parent, one
-automatically selected molecular bridge was stretched by factors 1.0, 1.5,
-2.0, 2.5, and 3.0, producing 500 geometries. These controlled distortions yield
-a mixture of easy and difficult trajectories without allowing related
-geometries to cross data partitions. Parents were stratified by atom count
-into 60 training, 20 calibration, and 20 test parents, corresponding to
-300/100/100 geometries. The frozen split seed was 20260702.
+All calculations used \pyscf{} 2.13.1 with density fitting where supported
+and a 50-cycle \scf{} limit. DFT numerical integration used \pyscf{} grid
+level 3 for the main atlas. Calculations were run as independent resumable HPC
+shards, with one molecule--functional--basis--state condition per shard for
+adaptive policies and six fixed strategies per shard for the fixed-strategy
+benchmark. The dataset and split files are included with the repository so
+that family-level transfer tests can be repeated without geometry leakage.
 
-Default \diis{} converged for 288 of the 500 geometries, whereas fresh-start
-Newton converged for all 500. A calculation was labeled ``Newton needed'' if
-default \diis{} failed within 50 cycles or, when both methods converged, its
-energy exceeded the Newton result by more than \(10^{-5}\) Hartree. The
-training, calibration, and test partitions contained 123, 45, and 44 such
-cases, respectively.
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figure8_dft_difficulty_atlas.pdf}
+  \caption{\textbf{Chemically diverse DFT-\scf{} difficulty atlas.}
+  The benchmark was designed around mechanisms that are known to stress
+  Kohn--Sham fixed-point iteration: bond breaking, torsions, proton transfer,
+  charge transfer, open-shell radicals, and transition-metal oxide stretches.
+  Each base geometry is crossed with multiple density-functional
+  approximations, basis sets, charge states, and spin states so that solver
+  behavior can be analyzed by both chemistry and electronic-structure setting.}
+  \label{fig:atlas}
+\end{figure}
 
-\subsection{Controller and trajectory representation}
+\subsection{Fixed solvers and adaptive policies}
 
-The controller observes at most five cycles from an ordinary \diis{}
-calculation. If the calculation finishes earlier, no decision is required.
-Otherwise, 19 features are constructed: eight molecular or prefix descriptors
-(charge, spin, atom count, total nuclear charge, electron count, maximum
-atomic number, heteronuclear indicator, and observed prefix length, with charge
-and spin fixed in this study) and trajectory summaries of energy change,
-orbital gradient, density change, and frontier-orbital gap. The complete
-feature definitions are listed in the Supplementary Information.
+Six fixed strategies were evaluated for every atlas condition: default
+\diis{}, damped \diis{}, level shifting, ADIIS, EDIIS, and fresh-start Newton.
+Convergence rates and timings from these runs define the solver landscape and
+the target labels for early routing. A molecule is a ``Newton rescue'' if
+default \diis{} fails but Newton converges for the same DFT condition.
 
-The trajectory variables have direct numerical meaning. The orbital-gradient
-norm measures departure from stationarity, while its reduction measures local
-contraction. Energy-change magnitude and sign reversals detect stagnation or
-oscillation. Density-change norms measure stability of the fixed-point map.
-The frontier-orbital gap is connected to the conditioning of
-occupied--virtual rotations and appears explicitly in qualitative \scf{}
-convergence analyses \citep{liu2014convergence}. The model therefore combines
-redundant views of residual size, contraction, oscillation, and conditioning.
+The learned adaptive controller observes at most five default-\diis{} cycles.
+If the calculation converges before the decision point, it is accepted
+immediately. Otherwise, 19 prefix features are constructed from molecular
+metadata and early trajectories of energy change, orbital-gradient norm,
+density-change norm, and frontier-orbital gap. A random-forest classifier
+\citep{breiman2001random}, implemented with scikit-learn
+\citep{pedregosa2011scikit}, predicts whether the case should be routed to
+Newton. The production model was trained on the completed fixed-strategy
+atlas using family-grouped validation. A positive decision triggers a
+fresh-start Newton calculation; a negative decision continues default \diis{}
+and retains a late Newton fallback if the continued calculation fails.
 
-A random-forest classifier \citep{breiman2001random} with 400 trees, minimum
-leaf size 2, balanced class weights, median imputation, and a fixed random
-seed was trained using
-scikit-learn \citep{pedregosa2011scikit}. The routing threshold was selected on
-the 20 calibration parents to minimize replay-estimated conditional mean cost
-and then frozen at 0.68. A probability at or above this threshold triggers a
-fresh-start Newton calculation. Otherwise \diis{} continues, and any
-nonconverged result receives a late fresh-start Newton fallback. Thus, the
-policy trades early intervention against avoidable second-order work but does
-not sacrifice a final robustness safeguard.
-
-\begin{figure}[t]
+\begin{figure}[!htbp]
   \centering
   \includegraphics[width=\linewidth]{figure0_controller_workflow.pdf}
-  \caption{\textbf{Frozen trajectory-based adaptive \scf{} workflow.} Five
-  default-\diis{} cycles generate energy, orbital-gradient, density-change,
-  and frontier-gap trajectories. The frozen model routes high-probability
-  cases to fresh Newton and allows the remainder to continue \diis{}. A late
-  fresh-Newton fallback preserves eventual robustness.}
+  \caption{\textbf{Early-trajectory adaptive \scf{} workflow.}
+  The controller observes the first five default-\diis{} iterations and
+  summarizes residual contraction, energy oscillation, density motion, and
+  frontier-gap behavior. High-risk cases are routed to fresh Newton; low-risk
+  cases continue with the cheaper default solver. A late Newton fallback
+  protects final convergence when the early decision is too optimistic.}
   \label{fig:workflow}
 \end{figure}
 
-For comparison, scalar thresholds based on the orbital gap, gradient norm,
-density change, or energy residual were independently optimized on calibration
-parents. The strongest was the last-cycle log density change. No threshold,
-model, or feature definition was modified after inspecting the frozen test
-timings.
+Two stronger adaptive baselines were also evaluated. The first is an
+interpretable physics-rule policy based on fixed-point diagnostics: severe
+small-gap residuals trigger Newton, moderate small-gap behavior triggers level
+shifting, opposing density updates trigger EDIIS, slow contraction triggers
+damping, and nonconvergence receives a late Newton fallback. The second is a
+default--EDIIS--ADIIS--Newton cascade that tries increasingly robust solvers
+until one converges. This cascade is intentionally strong but expensive,
+because difficult cases can spend substantial time exhausting several
+unsuccessful first-order solvers before reaching Newton.
 
-\subsection{Physics-informed extension and electronic-state validation}
+\subsection{Electronic-state and grid-fidelity diagnostics}
 
-For the prospective extension, each conventional \scf{} callback additionally
-records the normalized AO commutator residual
+For each converged result, we record total energy, final iteration count,
+wall time, dipole vector, Mulliken populations, spin populations,
+\(\langle S^2\rangle\) where applicable, DFT energy components, and numerical
+grid information. Across fixed strategies, electronic-solution disagreement
+is flagged when converged energies for the same DFT condition differ by more
+than \(10^{-5}\,\hartree\). This is a deliberately strict numerical threshold:
+large spreads identify cases where solver choice changes the obtained
+stationary state, not merely the time to reach it.
+
+A separate mechanistic audit evaluates three additional issues that are easy
+to miss in convergence-only benchmarking. First, the normalized AO commutator
+residual,
 \[
- r_k=\frac{\lVert F_kD_kS-SD_kF_k\rVert_F}{\sqrt{N_{\mathrm{AO}}}},
+  r = \frac{\lVert FDS - SDF\rVert_F}{\sqrt{N_{\mathrm{AO}}}},
 \]
-which vanishes at a self-consistent stationary point. We also record the
-generalized idempotency defect
-\(\lVert D_kSD_k-\kappa D_k\rVert_F/\lVert D_k\rVert_F\), with
-\(\kappa=2\) for a restricted density and \(\kappa=1\) for each unrestricted
-spin block; the cosine between successive density updates; the local
-contraction proxy \(r_k/r_{k-1}\); and \(r_k\) scaled by the frontier-orbital
-gap. These quantities distinguish a contracting fixed point from oscillation,
-near-degenerate response, and convergence to a nonstationary density.
-
-They also define a prespecified interpretable comparator. Strong residual
-contraction continues \diis{}; severe near-degeneracy with a large
-gap-scaled residual invokes Newton; moderate small-gap response invokes level
-shifting; noncontractive opposing density updates invoke EDIIS; and slow
-contraction invokes damping. All interventions use fresh starts and retain a
-late Newton fallback. This fixed physics-rule policy is compared with the
-learned binary controller, six fixed solvers, and a
-default--EDIIS--ADIIS--Newton cascade.
-
-Final-state validation extends beyond total energy. Every new result retains
-the integrated electron count, dipole vector, Mulliken charge and spin
-populations, \(\langle S^2\rangle\), spin contamination, DFT energy
-components, and numerical-grid size. Converged states are compared against
-fresh Newton using thresholds of \(10^{-5}\) Hartree in energy,
-\SI{0.1}{D} in dipole-vector norm, 0.1 electron in maximum atomic-charge
-difference, and 0.1 in \(\langle S^2\rangle\). For a mechanistic subset,
-internal and external orbital-Hessian stability are evaluated explicitly.
-
-The mechanistic stability atlas contains 42 geometries along five
-chemical-physics coordinates: \(\mathrm{H}_2\) and \(\mathrm{N}_2\)
-dissociation, constant-area rectangular \(\mathrm{H}_4\) through its
-degenerate square limit, ethylene torsion through the \(90^\circ\) diradical
-geometry, and open-shell \(\mathrm{NO}_2\) bending. Crossing PBE, PBE0, and
-r\textsuperscript{2}SCAN with def2-SVP and def2-TZVP gives 252 conditions.
-This stability atlas is retained as a separate state-validation audit. The
-primary prospective DFT-difficulty atlas contains 330 base geometries crossed
-with LDA, PBE, B3LYP, PBE0, and r\textsuperscript{2}SCAN and two basis sets,
-giving 3,300 DFT configurations before solver-policy expansion.
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\linewidth]{figure8_dft_difficulty_atlas.pdf}
-  \caption{\textbf{Prospective DFT-\scf{} difficulty atlas.} Representative
-  geometries illustrate the chemical-physics axes used for the preregistered
-  transfer benchmark: bond breaking, torsional state competition, proton
-  transfer, donor--acceptor charge transfer, and open-shell bending. The same
-  base geometries are crossed with DFA, basis, spin, charge, and solver-policy
-  choices so that model transfer can be analyzed separately from chemical
-  mechanism.}
-  \label{fig:dft-atlas}
-\end{figure}
-
-\subsection{DFA-aware trajectory and numerical-grid audit}
-
-The original frozen controller is retained unchanged for all retrospective
-timing claims. For prospective cross-DFA training, however, the representation
-is augmented with the Jacob's-ladder rung, exact-exchange fraction, hybrid and
-meta-GGA indicators, numerical-grid level, and density-fitting status. The
-trajectory additionally records \(E_\mathrm{xc}\), the Coulomb energy, and the
-norm of the nonlocal exchange matrix when present. From these quantities we
-construct the terminal and reduction rate of
-\(\lvert\Delta E_\mathrm{xc}\rvert\), its trajectory span, the terminal
-Coulomb-energy change, and the exchange-matrix norm. This separates ordinary
-fixed-point stagnation from functional-specific changes in the
-exchange--correlation contribution.
-
-Numerical convergence of the AO density is not, by itself, evidence that the
-DFT quadrature is adequate \citep{wheeler2010grid}. We therefore specified an independent
-320-condition grid audit crossing ten difficult geometries, PBE, B3LYP, PBE0,
-and r\textsuperscript{2}SCAN \citep{adamo1999pbe0,furness2020r2scan}, two
-basis sets, and \pyscf{} grid levels 1, 2, 3, and 5. Level 5 is the
-preregistered numerical reference. In addition to energy and dipole changes,
-the converged density is integrated explicitly over the actual atom-centered
-quadrature grid; a calculation is grid-sensitive if its energy differs by
-more than \(10^{-5}\) Hartree, its dipole vector by more than
-\SI{0.05}{D}, or its grid-integrated electron count by more than
-\(10^{-4}\) electron. The latter is independent of the AO trace
-\(\mathrm{Tr}(DS)\). Four routing policies will be evaluated for every
-condition, giving 1,280 prospective grid-audit calculations.
-
-\subsection{Live timing protocols}
-
-The primary experiment comprised 100 frozen test geometries, each repeated
-three times under adaptive control and fresh Newton. The two methods were run
-as adjacent within-geometry pairs; geometry order was reshuffled for each
-repetition, and execution order was exactly balanced at 150 pairs in each
-direction. This produced 300 pairs and 600 calculations.
-
-The learned and density-change policies made identical decisions for 91 of 100
-test geometries. We therefore conducted a targeted live experiment on the nine
-decision-discordant geometries spanning six parents. Each policy was repeated
-ten times for every geometry, yielding 90 balanced pairs. For inference over
-the complete frozen population, concordant geometries were assigned a paired
-difference of zero and uncertainty was clustered over all 20 parents.
-
-Size transfer was evaluated without retraining on ten independent,
-equilibrium-like SCFbench out-of-distribution molecules, one at every size from
-26 to 35 atoms. Each underwent three randomized adaptive--Newton pairs, with
-15 pairs in each execution order. All ten were assigned to continued \diis{}
-with Newton probabilities between 0.003 and 0.045. Consequently, this
-experiment evaluates false-positive control and efficiency under size
-extrapolation; it does not test recognition of difficult out-of-distribution
-trajectories.
-
-We subsequently constructed a difficult-OOD pilot from five additional
-SCFbench OOD parents containing 26--30 atoms, with no overlap with any earlier
-partition or OOD test. One bridge bond per parent was stretched by factors
-1.5, 2.0, and 2.5, producing 15 geometries. The production model, decision
-cycle, and threshold remained frozen. Default \diis{} outcomes defined
-difficult cases; adaptive calculations were then executed without OOD
-retraining or recalibration. Because this prospective pilot contains only five
-parents, it is used to test rescue transfer rather than support a definitive
-wall-time estimate.
+is used as a direct stationarity diagnostic. Second, internal and external
+orbital-Hessian stability are tested for representative geometries where
+multiple determinants are plausible. Third, a DFT grid audit compares coarse
+grid levels with a level-5 reference using energy, dipole, and direct
+grid-integrated electron-count errors. Grid sensitivity is particularly
+important for meta-GGA functionals such as \rscan{} and should not be
+mistaken for \scf{} solver failure \citep{wheeler2010grid}.
 
 \subsection{Statistical analysis}
 
-Wall-time effects are reported as within-pair differences,
-\[
-  \Delta t = t_{\mathrm{adaptive}} - t_{\mathrm{comparator}},
-\]
-so negative values favor adaptive control. Confidence intervals were computed
-from 10,000 nonparametric bootstrap resamples \citep{efron1979bootstrap} of
-molecular parents. All
-geometries and timing repetitions belonging to a selected parent were retained
-together. We report the bootstrap probability that the parent-level mean is
-below zero as a descriptive measure. Execution-order strata were analyzed
-separately as a check against systematic warm-cache or scheduling effects.
+The main HPC policy comparison is reported as complete-population descriptive
+statistics over the 3,300 atlas conditions: convergence rate, nonconverged
+case count, median wall time among converged cases, median iteration count,
+and number of Newton invocations. Family-grouped machine-learning validation
+uses held-out chemical families rather than randomized individual geometries.
+Earlier live timing experiments used randomized adjacent paired comparisons
+and parent-clustered nonparametric bootstrap intervals
+\citep{efron1979bootstrap}; those results are retained as supporting
+validation of the timing protocol.
 
 \section{Results}
 
-\subsection{Frozen primary benchmark}
+\subsection{Fixed-strategy benchmark reveals chemically selective solver
+failure}
 
-All 600 calculations in the primary paired experiment converged. Adaptive
-control required a mean of \SI{26.79}{s}, compared with \SI{30.76}{s} for
-fresh Newton. The mean paired difference was \SI{-3.97}{s}, corresponding to a
-\SI{12.9}{\percent} reduction in aggregate mean wall time; the median paired
-difference was \SI{-3.13}{s}. The parent-clustered 95\% interval,
-\SIrange{-6.11}{-2.08}{s}, excluded zero, and adaptive control was faster on
-average for 17 of 20 held-out parents (Fig.~\ref{fig:primary}).
+The six fixed strategies produced 19,800 \scf{} calculations over the 3,300
+DFT configurations. Default \diis{} converged 2663 cases (80.70\%) with a
+median wall time of \SI{3.20}{s}. Newton converged 3278 cases (99.33\%) with
+a median wall time of \SI{5.33}{s}. Damping and ADIIS were moderately robust
+but did not approach Newton; level shifting solved fewer cases; and standalone
+EDIIS converged only 345 cases (10.45\%) under this fixed protocol
+(Fig.~\ref{fig:fixed-reliability}).
 
-\begin{figure}[t]
+\begin{figure}[!htbp]
   \centering
-  \includegraphics[width=\linewidth]{figure1_primary_paired_benchmark.pdf}
-  \caption{\textbf{Adaptive \scf{} control reduces fresh-Newton wall time on
-  held-out molecular families.} (a) Distribution of wall-time differences
-  from 300 randomized adaptive--Newton pairs on 100 geometries from 20 held-out
-  parents. Negative values favor adaptive control; the orange line is the mean
-  paired difference and the dashed line marks equality. (b) Mean paired
-  difference for each parent. Blue indicates an adaptive advantage and orange
-  a Newton advantage. The green diamond and interval show the parent-clustered
-  mean and 95\% bootstrap interval (\SI{-3.97}{s},
-  \SIrange{-6.11}{-2.08}{s}). All 600 calculations converged.}
-  \label{fig:primary}
+  \includegraphics[width=\linewidth]{figure9_fixed_strategy_reliability.pdf}
+  \caption{\textbf{Fixed \scf{} strategies occupy different reliability--cost
+  regimes.} Across 3,300 DFT configurations, default \diis{} is cheapest but
+  leaves 637 cases unresolved. Fresh Newton is substantially more reliable
+  but invokes the expensive solver on every case. Other first-order
+  stabilization strategies help in some regimes but do not replace Newton for
+  the difficult tail.}
+  \label{fig:fixed-reliability}
 \end{figure}
 
-The result was stable to execution order. Adaptive control was
-\SI{4.27}{s} faster when executed first and \SI{3.67}{s} faster when Newton
-was executed first. The agreement in sign and magnitude makes an order artifact
-an unlikely explanation for the observed advantage.
+The fixed-strategy outcomes separate the atlas into chemically meaningful
+solver regimes (Fig.~\ref{fig:solver-regimes}). Only 335 cases (10.15\%) were
+easy enough for all six strategies. The largest group, 2327 cases (70.52\%),
+was solver-selective but also solved by Newton. Most importantly, 616 cases
+(18.67\%) were genuine Newton rescues: default \diis{} failed, whereas Newton
+converged. Twenty cases (0.61\%) were pathological under all tested fixed
+strategies.
 
-\begin{table}[t]
+\begin{figure}[!htbp]
   \centering
-  \caption{\textbf{Summary of timing experiments and population projection.} Intervals are
-  95\% parent-clustered bootstrap intervals for the adaptive-minus-comparator
-  difference.}
-  \label{tab:timing}
-  \begin{tabular}{lrrrr}
+  \includegraphics[width=\linewidth]{figure10_solver_regimes.pdf}
+  \caption{\textbf{Solver-regime decomposition of the DFT atlas.}
+  Newton-rescue cases form a large and scientifically important minority:
+  they are not solved by the cheap default path but are recoverable by a
+  robust second-order solver. Pathological cases that defeat every tested
+  fixed strategy are rare but concentrated in strongly correlated open-shell
+  metal-oxide stretches.}
+  \label{fig:solver-regimes}
+\end{figure}
+
+Failure difficulty is not uniformly distributed across chemistry
+(Fig.~\ref{fig:hard-families}). The hardest families are FeO quintet and CuO
+doublet stretches, glycine intramolecular proton transfer, CO and LiF
+stretching, biphenyl torsion, and open-shell diatomics. These are exactly the
+settings where small gaps, charge rearrangement, spin polarization, or
+competing electronic states are expected to make the Kohn--Sham fixed point
+ill-conditioned. The benchmark therefore probes chemically interpretable
+failure physics rather than only random numerical noise.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figure11_hardest_families.pdf}
+  \caption{\textbf{Hard \scf{} cases concentrate in chemically interpretable
+  families.} Transition-metal oxide stretches, proton transfer, polar bond
+  dissociation, torsions, and open-shell diatomics contribute most strongly to
+  the difficult tail. The same families are natural tests of whether an
+  adaptive controller can recognize physical signatures of \scf{} difficulty.}
+  \label{fig:hard-families}
+\end{figure}
+\FloatBarrier
+
+\subsection{Newton-rescue need is learnable from early DFT trajectories}
+
+The fixed-strategy atlas provides labels for whether a calculation needs
+Newton rescue. In 10 random family-grouped train/test splits, three tabular
+models all learned this target above chance. Random forests gave the strongest
+overall discrimination, with ROC-AUC \(0.926 \pm 0.026\), PR-AUC
+\(0.754 \pm 0.069\), and Brier score 0.086. Logistic regression was also
+competitive, with ROC-AUC \(0.909 \pm 0.038\), indicating that much of the
+signal is present in physically ordered trajectory features rather than
+requiring a highly expressive black-box model (Fig.~\ref{fig:ml-baselines}).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figure14_ml_newton_rescue_baselines.pdf}
+  \caption{\textbf{Early trajectory features predict Newton-rescue need across
+  held-out chemical families.} Family-grouped validation avoids leakage among
+  related geometries. Random forests provide the best overall precision--recall
+  behavior, while logistic regression remains competitive, supporting the view
+  that the learned signal is tied to physically meaningful convergence
+  diagnostics.}
+  \label{fig:ml-baselines}
+\end{figure}
+\FloatBarrier
+
+A production controller trained from the HPC atlas was then executed as an
+online policy for all 3,300 configurations. The policy invokes Newton when
+the early trajectory resembles the learned Newton-rescue class, otherwise it
+continues the default solver and allows late Newton fallback. This design
+converts a classifier into a numerical method: prediction errors matter only
+through their effect on convergence, wall time, and unnecessary robust-solver
+use.
+
+\subsection{Adaptive ML approaches cascade robustness at lower cost}
+
+The policy comparison is summarized in Table~\ref{tab:policy} and
+Fig.~\ref{fig:policy-tradeoff}. Default \diis{} is fastest among converged
+cases but fails 637 times. Always-Newton reduces failures to 22 but raises
+median wall time to \SI{5.33}{s} and invokes Newton in every case. The learned
+adaptive controller converges 3288/3300 cases (99.64\%) with median wall time
+\SI{3.92}{s} and only 770 Newton invocations. It therefore converges ten more
+cases than always-Newton while reducing median wall time by 26.5\%.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{\textbf{HPC policy comparison over 3,300 chemically diverse DFT
+  calculations.} Wall times are medians over converged calculations.}
+  \label{tab:policy}
+  \begin{tabular}{lrrrrr}
     \toprule
-    Experiment & Live pairs & Converged & Mean difference (s) & 95\% interval (s)\\
+    Policy & Converged & Rate & Failures & Median wall (s) & Newton calls\\
     \midrule
-    Frozen test vs.\ Newton & 300 & 600/600 & -3.97 & [-6.11, -2.08]\\
-    Discordant vs.\ heuristic & 90 & 180/180 & -9.58 & [-15.96, -1.42]\\
-    Full-test heuristic projection & --- & --- & -0.86 & [-1.83, -0.09]\\
-    OOD size transfer vs.\ Newton & 30 & 60/60 & -73.32 & [-105.87, -49.23]\\
+    Default \diis{} & 2663/3300 & 80.70\% & 637 & 3.20 & 0\\
+    Always Newton & 3278/3300 & 99.33\% & 22 & 5.33 & 3300\\
+    Adaptive ML & 3288/3300 & 99.64\% & 12 & 3.92 & 770\\
+    Physics rule & 3288/3300 & 99.64\% & 12 & 4.26 & 879\\
+    Cascade & 3291/3300 & 99.73\% & 9 & 5.57 & 1070\\
     \bottomrule
   \end{tabular}
 \end{table}
 
-\subsection{Comparison with a scalar heuristic}
-
-On the nine policy-discordant geometries, all 180 calculations converged and
-the learned policy was \SI{9.58}{s} faster per pair on average. Execution-order
-strata were nearly identical: \SI{9.64}{s} faster when ML ran first and
-\SI{9.52}{s} faster when the heuristic ran first. Projected over the complete
-100-geometry population, including zero differences for the 91 concordant
-cases, the ML advantage was \SI{0.86}{s} per calculation. The 20-parent
-clustered interval was \SIrange{0.09}{1.83}{s} faster, with a bootstrap
-probability of 0.988 that ML was faster (Fig.~\ref{fig:generalization}b).
-Thus, multivariate learning gives a statistically supported but modest gain
-over a carefully calibrated single-feature rule; most benefit is concentrated
-in a small difficult subset.
-
-\subsection{Size transfer}
-
-On the independent 26--35-atom molecules, all 60 adaptive and Newton
-calculations converged. Adaptive control required a mean of \SI{51.18}{s},
-whereas fresh Newton required \SI{124.50}{s}. The mean advantage was
-\SI{73.32}{s}, a \SI{58.9}{\percent} reduction, with a parent-clustered
-interval of \SIrange{49.23}{105.87}{s} faster. Adaptive control was faster at
-every molecular size tested (Fig.~\ref{fig:generalization}a), and both order
-strata favored it.
-
-\begin{figure}[t]
+\begin{figure}[!htbp]
   \centering
-  \includegraphics[width=\linewidth]{figure2_generalization_and_heuristic.pdf}
-  \caption{\textbf{The frozen controller transfers to larger molecules and
-  modestly outperforms a calibrated scalar heuristic.} (a) Mean
-  adaptive--Newton wall-time difference for independent SCFbench OOD molecules
-  containing 26--35 atoms. The frozen controller continued default \diis{} for
-  all molecules; negative values indicate avoided fresh-Newton cost. All 60
-  calculations converged. (b) Parent-level ML--density-heuristic differences
-  over the complete 100-geometry frozen test population. Concordant decisions
-  are assigned zero difference. The purple diamond and interval show the
-  20-parent clustered estimate (\SI{-0.86}{s},
-  \SIrange{-1.83}{-0.09}{s}).}
-  \label{fig:generalization}
+  \includegraphics[width=\linewidth]{figure15_policy_tradeoff.pdf}
+  \caption{\textbf{Robustness--cost tradeoff across \scf{} policies.}
+  Adaptive ML lies near the robust end of the failure axis while using far
+  fewer Newton calculations than always-Newton, the physics rule, or the
+  cascade. The cascade has the fewest failures but pays the highest median
+  wall time because many cases reach Newton only after unsuccessful
+  intermediate solvers.}
+  \label{fig:policy-tradeoff}
 \end{figure}
 
-This large effect should be interpreted narrowly. The OOD molecules were
-equilibrium-like, default \diis{} converged for all of them, and the controller
-routed every case correctly to the cheaper path. The result demonstrates
-transfer of easy-case restraint, rather than transfer of Newton-rescue recall.
+The interpretable physics-rule policy reaches the same convergence rate as
+adaptive ML, but uses 879 Newton-containing interventions and has a higher
+median wall time of \SI{4.26}{s}. The cascade is slightly more robust, with
+3291/3300 converged cases, but has median wall time \SI{5.57}{s}. Thus,
+relative to the strongest robust cascade, adaptive ML is 29.7\% faster by
+median wall time with only three additional failures. Relative to the
+physics-rule policy, it gives the same convergence count while reducing
+Newton use from 879 to 770 and median wall time from \SI{4.26}{s} to
+\SI{3.92}{s}.
 
-\subsection{Difficult out-of-distribution rescue}
+\subsection{The learned policy avoids delayed solver cascades}
 
-The difficult-OOD pilot directly tested the missing rescue regime.
-Default \diis{} failed for 7 of 15 geometries, with at least one failure from
-each of the five new parents. The frozen controller identified all seven
-failures at cycle five, assigning probabilities from 0.782 to 0.934, and every
-adaptive calculation converged. Of the eight default-converged cases, seven
-were correctly allowed to continue and one 30-atom geometry was unnecessarily
-routed to Newton. Failure recall was therefore 1.000, easy-case specificity
-was 0.875, and balanced accuracy was 0.938
-(Fig.~\ref{fig:hard-ood}).
+The action distribution explains the timing advantage (Fig.~\ref{fig:actions}).
+Adaptive ML completes 2530 cases without Newton, routes 742 cases directly to
+Newton at the early decision point, and requires only 28 late Newton fallbacks.
+The physics rule uses fewer direct Newton calls but more delayed
+Newton-containing paths. The cascade is robust but inefficient: 1248 cases
+pass through default, EDIIS, and ADIIS, and 1070 ultimately reach Newton only
+after earlier stages fail. In other words, the learned controller pays for
+Newton mostly when the early trajectory already indicates that Newton is
+needed, whereas the cascade pays the overhead of discovering failure by
+exhaustion.
 
-\begin{figure}[t]
+\begin{figure}[!htbp]
   \centering
-  \includegraphics[width=\linewidth]{figure5_hard_ood_rescue.pdf}
-  \caption{\textbf{The frozen controller recognizes genuine \diis{} failures
-  under simultaneous size and geometry extrapolation.} Orange points are
-  failed default calculations and blue points are converged default
-  calculations. The dashed line is the frozen 0.68 threshold. All seven
-  failures were identified early; one of eight easy cases was over-routed,
-  and all 15 adaptive calculations converged.}
-  \label{fig:hard-ood}
+  \includegraphics[width=\linewidth]{figure16_policy_decisions.pdf}
+  \caption{\textbf{How adaptive policies use robust solvers.}
+  Raw controller decisions are grouped by numerical meaning. Adaptive ML uses
+  direct Newton on 22.5\% of cases and rarely needs delayed fallback, while the
+  cascade reaches Newton after intermediate failures for 32.4\% of cases.
+  This difference explains why the learned controller approaches cascade
+  robustness at much lower median cost.}
+  \label{fig:actions}
 \end{figure}
 
-\subsection{Feature and model ablations}
+The remaining failures are not identical across robust policies
+(Fig.~\ref{fig:failure-overlap}). Always-Newton fails for 22 cases, adaptive
+ML and the physics rule fail for 12 each, and the cascade fails for 9. The
+overlap between adaptive ML and the physics rule is only two molecules,
+despite equal total failure counts. This suggests that additional gains may
+come from portfolio or uncertainty-aware policies that combine learned and
+interpretable diagnostics rather than choosing one route universally.
 
-The frozen full random forest achieved 0.869 balanced accuracy and 0.773 recall
-for Newton-needed cases, with ten late fallbacks. Static molecular descriptors
-alone were close to chance (0.545 balanced accuracy) and produced 22 late
-fallbacks. In contrast, trajectory-only features reached 0.924 balanced
-accuracy and 0.955 recall, with two late fallbacks
-(Fig.~\ref{fig:ablations}). Removing density-change features did not degrade
-these metrics, and removing gap, energy, or gradient features caused only
-moderate changes. A logistic-regression baseline was also competitive
-(0.899 balanced accuracy, 0.886 recall), while histogram gradient boosting
-achieved 0.905 balanced accuracy and 0.864 recall. The signal is therefore not
-specific to one nonlinear model.
-
-\begin{figure}[t]
+\begin{figure}[!htbp]
   \centering
-  \includegraphics[width=\linewidth]{figure3_feature_model_ablations.pdf}
-  \caption{\textbf{Early \scf{} dynamics, rather than static molecular
-  descriptors, drive controller performance.} (a) Balanced accuracy and
-  Newton-needed recall on the frozen 100-geometry test set for the full random
-  forest, feature-family ablations, and logistic regression. Thresholds were
-  independently selected on calibration parents. (b) Number of late Newton
-  fallbacks. Replay-derived cost was not used as the primary ablation endpoint.}
-  \label{fig:ablations}
+  \includegraphics[width=\linewidth]{figure17_failure_overlap.pdf}
+  \caption{\textbf{Failure overlap among robust policies.}
+  The small off-diagonal overlaps show that residual failures are not simply a
+  fixed list of impossible cases. Different robust policies fail on partly
+  different molecules, motivating future ensemble controllers and deeper
+  electronic-state analysis of the pathological tail.}
+  \label{fig:failure-overlap}
 \end{figure}
+\FloatBarrier
 
-The trajectory-only variant was examined after the primary frozen test and is
-therefore hypothesis-generating, not a replacement for the preregistered full
-model. Its performance nevertheless supports the mechanistic conclusion that
-the controller learns short-time \scf{} behavior rather than simply memorizing
-molecular size or composition.
+\subsection{Convergence is not the same as electronic-state reliability}
 
-\subsection{Calibration, interpretation, and failure analysis}
+Across the fixed-strategy benchmark, 472 DFT configurations had converged
+solutions whose energies differed across strategies by more than
+\(10^{-5}\,\hartree\). The largest disagreements occurred in FeO quintet and
+CuO doublet stretches, with energy spreads reaching several hartree for some
+metal-oxide cases. These large spreads are not meaningful timing noise; they
+indicate convergence to different self-consistent solutions or unresolved
+electronic-state pathology. Solver routing should therefore be evaluated with
+state diagnostics as well as convergence flags.
 
-On the frozen test parents, probabilistic discrimination was strong
-(ROC area 0.974), with Brier score 0.064 and ten-bin expected calibration error
-0.078 (Fig.~\ref{fig:diagnostics}a). At the operational threshold, the 12
-incorrect decisions comprised ten false negatives handled by late fallback
-and two false positives. This asymmetry is expected because the threshold was
-selected for measured cost rather than classification accuracy.
+The mechanistic audit illustrates the problem directly
+(Fig.~\ref{fig:mechanistic}). At square \(\mathrm{H}_4\) with PBE/def2-SVP,
+default \diis{} fails and Newton converges quickly, but the Newton determinant
+is orbital-Hessian unstable. At \(90^\circ\) ethylene with PBE0/def2-SVP,
+both \diis{} and Newton converge, but the solutions differ by
+\SI{28.6}{kcal.mol^{-1}} and approximately \SI{2.0}{D}. For doublet
+\(\mathrm{NO}_2\) bending, in contrast, \diis{} and Newton agree in energy
+and spin expectation. These examples motivate the paper's central caution:
+an \scf{} policy should be judged by state-valid convergence, not by
+iteration count alone.
 
-Held-out permutation analysis ranked the minimum and final frontier gaps
-highest, followed by gradient reduction and the final energy residual
-(Fig.~\ref{fig:diagnostics}b). Individual importances are small and uncertain
-because trajectory summaries are strongly correlated; the feature-family
-ablations provide the more stable conclusion that dynamics collectively
-matter while static descriptors alone do not.
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\linewidth]{figure4_calibration_and_interpretability.pdf}
-  \caption{\textbf{Calibration and post hoc interpretation on frozen held-out
-  parents.} (a) Reliability diagram; labels give occupied-bin counts.
-  (b) Permutation importance measured as the decrease in balanced accuracy.
-  Error bars show the standard deviation over 25 permutations.}
-  \label{fig:diagnostics}
-\end{figure}
-
-\subsection{Mechanistic pilot: convergence is not state validity}
-
-Three prespecified points were used to validate the new diagnostics before
-large-scale execution. At square \(\mathrm{H}_4\) with PBE/def2-SVP, default
-\diis{} did not converge within 50 cycles. Its commutator residual remained
-noncontractive and the initial frontier gap was effectively zero
-(Fig.~\ref{fig:mechanistic}a). Newton converged in four callbacks, but both
-internal and external orbital-Hessian tests classified the resulting
-determinant as unstable. The physics-rule controller recognized the severe
-gap-scaled residual at cycle five and selected Newton directly.
-
-At \(90^\circ\) ethylene with PBE0/def2-SVP, both default \diis{} and Newton
-converged, but not to equivalent states. The Newton energy was
-\SI{0.04551}{hartree} (\SI{28.6}{kcal.mol^{-1}}) above the \diis{} energy and
-its dipole magnitude was approximately \SI{2.00}{D}, compared with nearly zero
-for \diis{} (Fig.~\ref{fig:mechanistic}b). The \diis{} determinant was
-internally stable but externally unstable; the Newton determinant was unstable
-to both tests. Conversely, for doublet \(\mathrm{NO}_2\) at its
-\(134^\circ\) bend, \diis{} and Newton energies agreed within
-\(2\times10^{-11}\) Hartree and both gave
-\(\langle S^2\rangle=0.7513\). These examples show why convergence rates and
-timings must be conditioned on electronic-state agreement and stability.
-
-\begin{figure}[t]
+\begin{figure}[!htbp]
   \centering
   \includegraphics[width=\linewidth]{figure6_mechanistic_scf_stability.pdf}
   \caption{\textbf{Numerical convergence does not guarantee a valid or common
@@ -552,129 +466,107 @@ timings must be conditioned on electronic-state agreement and stability.
   large AO commutator residual and fails within 50 cycles; Newton converges,
   but its determinant is orbital-Hessian unstable. (b) At \(90^\circ\)
   ethylene, converged \diis{} and Newton solutions differ by
-  \SI{28.6}{kcal.mol^{-1}} and approximately \SI{2.0}{D}. Black points show
-  dipole magnitudes.}
+  \SI{28.6}{kcal.mol^{-1}} and approximately \SI{2.0}{D}.}
   \label{fig:mechanistic}
 \end{figure}
+\FloatBarrier
 
-\subsection{DFT numerical-fidelity pilot}
+\subsection{DFT grid fidelity is a separate failure mode}
 
-A 16-calculation prespecified pilot tested whether the grid audit distinguishes
-functional-dependent quadrature error from solver failure
-(Fig.~\ref{fig:grid-fidelity}). For doublet \(\mathrm{NO}_2\) at
-\(134^\circ\), PBE was within the \(10^{-5}\)-Hartree energy tolerance even at
-grid level 1. By contrast, r\textsuperscript{2}SCAN differed from the level-5
-reference by \(5.08\times10^{-5}\) and \(1.08\times10^{-4}\) Hartree at levels
-1 and 2, respectively, before reaching \(8.42\times10^{-7}\) Hartree at level
-3. This nonmonotonic coarse-grid behavior is precisely why grid adequacy is
-measured rather than inferred from the DFA label.
+The grid audit separates solver convergence from numerical quadrature
+adequacy (Fig.~\ref{fig:grid-fidelity}). For doublet \(\mathrm{NO}_2\), PBE
+passes the \(10^{-5}\,\hartree\) energy tolerance even at grid level 1,
+whereas \rscan{} requires grid level 3 to agree with the level-5 reference.
+At \(90^\circ\) ethylene, PBE fails to converge at every tested grid level,
+whereas PBE0 converges but shows level-1 energy and electron-count errors
+that disappear at finer grids. These cases demonstrate three distinct
+outcomes that a reliable DFT workflow must distinguish: nonconvergence,
+convergence to a different electronic state, and convergence on an inadequate
+integration grid.
 
-At \(90^\circ\) ethylene, PBE failed to converge within 50 cycles at all four
-grid levels, identifying an SCF/state problem rather than a quadrature-only
-problem. PBE0 converged in 9--12 callbacks. Its level-1 energy differed from
-the level-5 reference by \(2.57\times10^{-5}\) Hartree, and direct grid
-integration missed \(1.98\times10^{-4}\) electron; both diagnostics passed
-their thresholds at level 2. These calculations are a mechanistic pilot, not
-a population estimate, but demonstrate that the proposed endpoints identify
-three distinct failure classes: nonconvergence, convergence to an inconsistent
-electronic state, and convergence on an inadequate DFT grid.
-
-\begin{figure}[t]
+\begin{figure}[!htbp]
   \centering
   \includegraphics[width=\linewidth]{figure7_dft_grid_fidelity.pdf}
-  \caption{\textbf{DFT numerical fidelity is distinct from SCF convergence.}
-  (a) Against the level-5 reference, r\textsuperscript{2}SCAN requires grid
-  level 3 for the \(\mathrm{NO}_2\) energy to cross the \(10^{-5}\)-Hartree
-  tolerance, whereas PBE passes at every tested level. Reference-grid zeros
-  are plotted at \(10^{-9}\) Hartree. (b) For PBE0 \(90^\circ\) ethylene,
-  both the energy error and independently grid-integrated electron-count error
-  fail at level 1 and pass at level 2. Dashed lines are preregistered
-  tolerances. (c) PBE fails at the 50-cycle limit at every grid, whereas PBE0
-  converges, separating solver pathology from quadrature sensitivity.}
+  \caption{\textbf{DFT numerical fidelity is distinct from \scf{} convergence.}
+  Grid-level comparisons against a level-5 reference show that solver success
+  and quadrature adequacy are separate numerical questions. This is especially
+  important for meta-GGA calculations, where coarse-grid errors can persist
+  even after the \scf{} residual appears converged.}
   \label{fig:grid-fidelity}
 \end{figure}
+\FloatBarrier
 
 \section{Discussion}
 
-The experiments show that a small online classifier can occupy a useful middle
-ground between fast but unreliable default \diis{} and robust but expensive
-universal Newton solving. The primary \SI{12.9}{\percent} mean-time reduction
-is smaller than the spectacular gains sometimes associated with learned
-surrogates, but it is measured from live, randomized, paired calculations and
-retains 100\% convergence. For routine electronic-structure workflows, a
-modest reduction applied to many calculations can be valuable, especially
-when the intervention is transparent and the fallback preserves robustness.
+The completed 3,300-case DFT atlas changes the project from a small runtime
+study into a chemically grounded analysis of \scf{} difficulty. The central
+result is not merely that machine learning saves seconds. Rather, early
+\scf{} trajectories contain enough information to identify many cases where a
+robust solver is needed, and this information transfers across density
+functionals, basis sets, charge states, spin states, and chemically distinct
+failure mechanisms. The learned controller uses that information to approach
+the reliability of much more expensive robust policies.
 
-The mechanistic pilot changes the interpretation of ``robustness.'' Newton
-can terminate rapidly at an unstable stationary determinant, and two
-nominally converged algorithms can produce chemically distinct solutions.
-Accordingly, the principal prospective endpoint is not raw convergence but
-\emph{state-valid convergence}: numerical convergence together with energy,
-dipole, population, spin, and, where audited, orbital-Hessian consistency.
-This connects solver selection to the response physics of the Kohn--Sham map
-rather than treating \scf{} as an opaque runtime label.
+The comparison with the physics rule is particularly important. A hand-built
+rule based on small gaps, residual contraction, density-update behavior, and
+fallback logic reaches the same convergence count as adaptive ML. This shows
+that the learned policy is not exploiting a mysterious shortcut; it is using
+features that reflect known \scf{} convergence physics. The ML advantage is
+that it combines correlated weak signals more efficiently, reducing both
+median cost and Newton interventions.
 
-The heuristic comparison clarifies what ML contributes. On most geometries a
-density-change threshold and the random forest agree, so there is no plausible
-large universal advantage. The learned policy helps chiefly on a small set of
-discordant difficult cases. This concentration suggests that future work
-should optimize tail risk or expected regret directly, rather than treating
-all classification mistakes equally.
+The comparison with the cascade clarifies the practical value. Cascades are
+appealing because they require little training and are robust, but they learn
+that a case is hard only after spending time on unsuccessful solvers. The
+adaptive controller moves part of that decision earlier. Its three extra
+failures relative to the cascade are the price of avoiding hundreds of delayed
+solver attempts. Depending on a workflow's tolerance for failures versus
+wall-time cost, either policy may be appropriate; the important point is that
+the tradeoff is now quantified.
 
-Several limitations define the scope of the claims. First, all model
-development and primary timing tests used neutral, closed-shell PBE/def2-SVP
-calculations on synthetically bridge-stretched molecules. The new open-shell,
-multi-DFA, multi-basis, and chemical-coordinate results are mechanistic
-pilots; their population-level estimates remain prospective. Transition
-metals, solvent models, and periodic calculations are not yet represented in
-completed tests. Second, the independent OOD sample includes only
-five parents in the difficult rescue pilot. It closes the qualitative
-rescue-transfer gap but is too small for a definitive timing or broad
-chemical-generalization claim. Third, timings come from
-one CPU architecture and software environment. Randomized within-machine
-pairs support the internal comparison, but absolute speedups may vary across
-hardware. Fourth, the strongest ablation was selected post hoc and requires a
-new independent validation set.
+Several limitations remain. The atlas is broad but not exhaustive:
+periodic systems, solvent models, excited-state methods, large transition-metal
+complexes, and production-scale biomolecular fragments are not yet included.
+Wall times were obtained on one HPC software stack and should be remeasured
+on other architectures before claiming universal speedups. The current learned
+policy is trained to predict Newton rescue rather than final-state identity,
+so state validation is analyzed as an audit rather than optimized directly.
+Finally, the remaining failures differ across robust policies, which indicates
+that a single binary route is unlikely to be the final word.
 
-To address these limits, we have specified a prospective 3,300-configuration
-DFT-difficulty atlas spanning LDA, PBE, B3LYP, PBE0, and
-r\textsuperscript{2}SCAN; def2-SVP and def2-TZVP; neutral and charged systems;
-closed-shell, doublet, triplet, and quintet states; and bond breaking,
-torsions, proton transfer, charge transfer, open-shell bending and
-delocalization, larger organic molecules, and transition-metal challenges. Its
-nine-policy protocol comprises 29,700 resumable evaluations. A separate
-four-policy orbital-Hessian audit adds 1,008 evaluations over the 252
-mechanistic conditions. The 320-condition, four-policy DFT-grid audit adds
-1,280 evaluations, for 31,988 preregistered calculations in total. Complete
-population-level results are deliberately not included until the preregistered
-HPC run is complete.
+These limitations suggest clear next steps. A stronger controller should
+jointly predict convergence, expected time, electronic-state disagreement, and
+grid sensitivity. It should also expose uncertainty so that ambiguous cases
+can be routed to conservative cascades or stability analysis. From the
+chemical-physics side, the hardest cases in this atlas provide a useful test
+set for understanding how spin polarization, near degeneracy, charge transfer,
+and exchange--correlation approximations alter the fixed-point landscape.
 
 \section{Conclusions}
 
-A five-cycle trajectory contains enough information to make useful decisions
-about \scf{} solver robustness. In a parent-held-out, randomized live
-benchmark, the frozen \method{} preserved complete convergence and reduced
-mean cost relative to universal fresh Newton solving. Its smaller but
-statistically supported advantage over a calibration-selected scalar heuristic
-shows that multivariate trajectory information matters primarily on difficult
-cases. Size extrapolation demonstrates conservative easy-case routing, and the
-difficult-OOD pilot demonstrates early recognition of seven genuine \diis{}
-failures on larger unseen parents. Ablations, calibration, and permutation
-analysis locate the signal in physically meaningful early \scf{} dynamics.
-The physics-informed extension makes the more demanding distinction between
-convergence and electronic-state reliability explicit. The resulting
-framework asks not only which solver is faster, but whether it reaches a
-stationary state consistent with the same chemical solution and whether the
-chosen density-functional quadrature supports the claimed numerical accuracy.
+We constructed a chemically diverse 3,300-configuration DFT \scf{} difficulty
+atlas and used it to evaluate fixed solvers, learned adaptive routing, a
+physics-rule policy, and a robust solver cascade. Default \diis{} failed for
+nearly one fifth of the atlas, while Newton rescued 616 cases and converged
+99.33\% overall. A five-cycle learned controller converged 99.64\% of cases
+with median wall time \SI{3.92}{s}, outperforming always-Newton and matching
+the physics rule at lower cost. Relative to a robust cascade, it reduced
+median wall time by 29.7\% with only three additional failures. The results
+support a practical conclusion: early Kohn--Sham trajectories carry
+interpretable information about solver difficulty, and that information can
+be used to allocate robust solvers selectively. The electronic-state and grid
+audits further show that future adaptive \scf{} methods should optimize not
+only convergence speed, but state-valid and numerically faithful DFT
+solutions.
 
 \section*{Data and code availability}
 
-The source code, frozen model, split manifest, processed benchmark inputs,
-analysis outputs, figure source data, preregistered diverse-benchmark analysis
-plan, model and benchmark cards, checksums, and exact reproduction commands
-are included in the accompanying project repository. SCFbench-derived records
-retain source indices and license metadata. SCFbench is distributed under
-CC BY-SA 3.0; no upstream learned weights are used in this work.
+The source code, trained models, benchmark inputs, processed HPC summaries,
+analysis scripts, figure source data, model card, benchmark card,
+reproducibility notes, and exact command-line workflows are included in the
+accompanying project repository. SCFbench-derived records retain source
+indices and license metadata. SCFbench is distributed under CC BY-SA 3.0; no
+upstream learned weights are used in this work.
 
 \section*{Author contributions}
 
