@@ -1,0 +1,30 @@
+{
+  "runs": 3300,
+  "molecules": 3300,
+  "strategies": {
+    "cascade_default_ediis_adiis_newton": {
+      "runs": 3300,
+      "converged": 3291,
+      "convergence_rate": 0.9972727272727273,
+      "median_wall_seconds": 5.568121330000395,
+      "median_iterations": 10
+    }
+  },
+  "oracle": {
+    "converged": 3291,
+    "convergence_rate": 0.9972727272727273,
+    "unsolved_molecule_ids": [
+      "cuo_doublet_stretch_2p50__lda_def2-svp_grid3",
+      "cuo_doublet_stretch_3p10__lda_def2-svp_grid3",
+      "cuo_doublet_stretch_3p10__pbe_def2-svp_grid3",
+      "cuo_doublet_stretch_3p70__lda_def2-tzvp_grid3",
+      "cuo_doublet_stretch_3p70__pbe0_def2-tzvp_grid3",
+      "feo_quintet_stretch_3p40__pbe_def2-tzvp_grid3",
+      "feo_quintet_stretch_3p70__lda_def2-tzvp_grid3",
+      "feo_quintet_stretch_3p70__pbe_def2-tzvp_grid3",
+      "feo_quintet_stretch_4p00__pbe_def2-tzvp_grid3"
+    ]
+  },
+  "energy_tolerance_hartree": 1e-05,
+  "electronic_solution_disagreements": []
+}

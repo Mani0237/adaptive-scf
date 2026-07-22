@@ -1,0 +1,33 @@
+{
+  "runs": 3300,
+  "molecules": 3300,
+  "strategies": {
+    "physics_rule": {
+      "runs": 3300,
+      "converged": 3288,
+      "convergence_rate": 0.9963636363636363,
+      "median_wall_seconds": 4.259951168656698,
+      "median_iterations": 10.0
+    }
+  },
+  "oracle": {
+    "converged": 3288,
+    "convergence_rate": 0.9963636363636363,
+    "unsolved_molecule_ids": [
+      "cuo_doublet_stretch_2p20__pbe_def2-svp_grid3",
+      "cuo_doublet_stretch_2p50__lda_def2-svp_grid3",
+      "cuo_doublet_stretch_2p80__lda_def2-svp_grid3",
+      "cuo_doublet_stretch_3p10__b3lyp_def2-svp_grid3",
+      "cuo_doublet_stretch_3p10__lda_def2-svp_grid3",
+      "cuo_doublet_stretch_3p10__pbe_def2-svp_grid3",
+      "cuo_doublet_stretch_3p40__lda_def2-tzvp_grid3",
+      "cuo_doublet_stretch_3p70__pbe_def2-svp_grid3",
+      "feo_quintet_stretch_2p20__lda_def2-tzvp_grid3",
+      "feo_quintet_stretch_3p40__lda_def2-tzvp_grid3",
+      "feo_quintet_stretch_3p40__pbe_def2-tzvp_grid3",
+      "feo_quintet_stretch_4p00__pbe_def2-tzvp_grid3"
+    ]
+  },
+  "energy_tolerance_hartree": 1e-05,
+  "electronic_solution_disagreements": []
+}
