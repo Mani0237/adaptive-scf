@@ -27,8 +27,8 @@
 }
 
 \title{\textbf{Supplementary Information}\\[0.5em]
-\large Learning When Kohn--Sham DFT Needs a Robust SCF Solver:
-An Adaptive Controller for Chemically Diverse Convergence Failures}
+\large Learning Physical Signatures of Difficult SCF Convergence in
+Kohn--Sham Density Functional Theory}
 \author{Mani Tyagi}
 \date{}
 
@@ -281,7 +281,7 @@ larger parents, but its five-parent size is insufficient for a timing claim.
 
 \section{Mechanistic fixed-point and stability pilot}
 
-The mechanistic atlas contains 42 base geometries: eight \(\mathrm{H}_2\)
+The mechanistic stability set contains 42 base geometries: eight \(\mathrm{H}_2\)
 dissociation points, seven \(\mathrm{N}_2\) dissociation points, nine
 constant-area \(\mathrm{H}_4\) rectangles, eleven ethylene torsions, and seven
 doublet \(\mathrm{NO}_2\) bending angles. PBE, PBE0, and
@@ -305,7 +305,7 @@ Square \(\mathrm{H}_4\) & DIIS failed; Newton converged & --- & Newton: no/no\\
 
 These checks are intentionally mechanistic rather than population estimates.
 They demonstrate that convergence alone can count an unstable or
-state-discordant solution as a success. The full 252-condition stability audit
+state-discordant solution as a success. The full 252-condition stability diagnostic
 is preregistered but not yet executed.
 
 \section{DFA-aware features and numerical-grid pilot}
@@ -343,9 +343,9 @@ with default, Newton, physics-rule, and learned policies. Level 5 is the fixed
 reference; the prespecified tolerances are \(10^{-5}\) Hartree,
 \SI{0.05}{D}, and \(10^{-4}\) electron.
 
-\section{Completed DFT-difficulty atlas and HPC protocol}
+\section{Completed DFT-difficulty benchmark and HPC protocol}
 
-The primary DFT-difficulty atlas contains 330 base geometries crossed with
+The primary DFT-difficulty benchmark contains 330 base geometries crossed with
 LDA, PBE, B3LYP, PBE0, r\textsuperscript{2}SCAN, def2-SVP, and def2-TZVP,
 giving 3,300 DFT configurations from 26 families. It includes bond breaking,
 torsions, ethylene twisting, proton transfer, charge-transfer separation,
@@ -369,9 +369,9 @@ Rule-based cascade per configuration & 1\\
 Physics-rule adaptive policy per configuration & 1\\
 Learned adaptive policy per configuration & 1\\
 Completed main-policy evaluations & 29,700\\
-Mechanistic stability-audit evaluations & 1,008\\
-DFT grid-audit evaluations & 1,280\\
-Full protocol including audits & 31,988\\
+Targeted stability-diagnostic evaluations & 1,008\\
+DFT grid-diagnostic evaluations & 1,280\\
+Full protocol including diagnostics & 31,988\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -381,12 +381,12 @@ and Newton. A second array evaluates a prespecified
 default--EDIIS--ADIIS--Newton cascade, a third evaluates the fixed
 physics-rule controller, and a fourth evaluates the frozen learned controller.
 A separate array performs internal/external stability analysis for default,
-Newton, physics-rule, and learned policies on the mechanistic atlas. Each
+Newton, physics-rule, and learned policies on the mechanistic stability set. Each
 Slurm task writes an independent resumable shard.
 
 \begin{table}[H]
 \centering
-\caption{Fixed-strategy convergence over the 3,300-condition DFT atlas.}
+\caption{Fixed-strategy convergence over the 3,300-condition DFT benchmark.}
 \begin{tabular}{lrrrr}
 \toprule
 Strategy & Runs & Converged & Rate & Median wall (s)\\
@@ -403,7 +403,7 @@ Newton & 3300 & 3278 & 99.33\% & 5.33\\
 
 \begin{table}[H]
 \centering
-\caption{Policy-level comparison over the completed DFT atlas. Wall times are
+\caption{Policy-level comparison over the completed DFT benchmark. Wall times are
 medians over converged calculations.}
 \begin{tabular}{lrrrrr}
 \toprule
@@ -505,7 +505,7 @@ density matrices, Fock matrices, or learned weights.
 
 The randomized paired timing claim remains restricted to neutral,
 closed-shell PBE/def2-SVP molecules under the specified local implementation.
-The completed HPC atlas broadens chemical, functional, basis, charge, and spin
+The completed HPC benchmark broadens chemical, functional, basis, charge, and spin
 coverage, but its policy comparison is a complete-population benchmark on one
 HPC software stack rather than a randomized repeated timing experiment across
 multiple architectures. Absolute CPU-hour savings should therefore be
